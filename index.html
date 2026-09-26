@@ -1,0 +1,622 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>売れるnote講座LP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=M+PLUS+1+Code:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#F4F6F3; --paper:#FFFFFF; --ink:#1C2426; --muted:#5A6567; --line:#DCE1DD;
+  --accent:#2B47A0; --accent-ink:#FFFFFF; --accent-soft:#E7ECFA;
+  --marker:#FFE27A; --ph-bg:#FFF1C4; --ph-ink:#6E5200;
+  --prompt-bg:#1E2630; --prompt-ink:#E8EEF2; --prompt-dim:#8A98A6;
+  --display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --code:"M PLUS 1 Code",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#111516; --paper:#192022; --ink:#E5EBE9; --muted:#9AA6A4; --line:#2B3437;
+    --accent:#93A8FF; --accent-ink:#0F1733; --accent-soft:#222C4A;
+    --marker:rgba(255,214,90,.34); --ph-bg:#3A3214; --ph-ink:#F2D67A;
+    --prompt-bg:#0B0F12; --prompt-ink:#E8EEF2; --prompt-dim:#7D8B98;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#111516; --paper:#192022; --ink:#E5EBE9; --muted:#9AA6A4; --line:#2B3437;
+  --accent:#93A8FF; --accent-ink:#0F1733; --accent-soft:#222C4A;
+  --marker:rgba(255,214,90,.34); --ph-bg:#3A3214; --ph-ink:#F2D67A;
+  --prompt-bg:#0B0F12; --prompt-ink:#E8EEF2; --prompt-dim:#7D8B98;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.9;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- toolbar ---- */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.tabs{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tabs button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--ground)}
+.opt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.opt select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+
+.wrap{padding-inline:16px;padding-block:32px 80px}
+
+/* ---- LP preview ---- */
+.lp{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.lp section,.lp header,.lp footer{padding:48px clamp(20px,6vw,64px)}
+.lp section+section{border-top:1px solid var(--line)}
+.lp h1,.lp h2,.lp h3{font-family:var(--display);text-wrap:balance;line-height:1.45;margin:0}
+.lp h2{font-size:clamp(22px,4.4vw,28px);font-weight:900;margin-bottom:20px}
+.lp h3{font-size:18px;font-weight:700}
+.lp p{margin:0 0 1em}
+.lp ul,.lp ol{margin:0 0 1em;padding-left:1.3em}
+mark{background:linear-gradient(transparent 58%,var(--marker) 58%);color:inherit;padding:0 .1em}
+.ph{background:var(--ph-bg);color:var(--ph-ink);border-radius:3px;padding:0 .25em;font-size:.95em}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:10px}
+
+.hero{padding-top:56px}
+.hero .lead{font-family:var(--display);font-weight:700;font-size:17px;color:var(--muted);margin-bottom:8px}
+.hero h1{font-size:clamp(26px,5.6vw,38px);font-weight:900;letter-spacing:.01em}
+.hero .sub{margin-top:14px;font-size:17px}
+.hero .product{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:22px}
+.chips{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0!important}
+.chips li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--ground)}
+
+.prompt{background:var(--prompt-bg);color:var(--prompt-ink);border-radius:10px;padding:16px 18px;font-family:var(--code);font-size:14px;line-height:1.75;margin:22px 0 4px}
+.prompt .who{display:block;font-size:11px;color:var(--prompt-dim);letter-spacing:.1em;margin-bottom:6px}
+.caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-.18em;background:var(--prompt-ink);margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+
+.btn{display:flex;justify-content:center;align-items:center;gap:.5em;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:900;font-size:18px;padding:16px 20px;border-radius:8px;margin-top:26px;text-align:center}
+.btn small{font-weight:500;font-size:13px;opacity:.85}
+
+.checks{list-style:none;padding:0!important}
+.checks li{position:relative;padding:10px 0 10px 32px;border-bottom:1px solid var(--line)}
+.checks li::before{content:"";position:absolute;left:4px;top:17px;width:14px;height:14px;border:2px solid var(--muted);border-radius:3px}
+.reasons li{margin-bottom:.4em}
+
+.tbl{overflow-x:auto;margin:0 0 1.2em}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl th{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.06em}
+.tbl td:first-child{font-weight:700;width:42%}
+.callout{background:var(--accent-soft);border-radius:8px;padding:14px 18px}
+.callout p:last-child{margin:0}
+
+.steps{list-style:none;padding:0!important;margin:0!important;position:relative}
+.steps>li{position:relative;padding:0 0 28px 64px}
+.steps>li::before{content:"";position:absolute;left:23px;top:40px;bottom:0;border-left:2px solid var(--line)}
+.steps>li:last-child::before{display:none}
+.steps .num{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--code);font-size:11px;line-height:1.1;text-align:center;background:var(--paper)}
+.steps .num b{display:block;font-size:17px;font-family:var(--display)}
+.steps h3{padding-top:10px;margin-bottom:8px}
+.steps ul{font-size:15px;color:var(--ink)}
+
+.bonus{display:grid;gap:14px}
+.bonus>div{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.bonus h3{margin-bottom:6px}
+.bonus h3 .tag{display:block;font-size:12px;color:var(--accent);font-family:var(--body);font-weight:700;letter-spacing:.08em}
+.bonus p{margin:0;font-size:15px}
+
+.voices{display:grid;gap:14px}
+.voice{border:1px dashed var(--line);border-radius:8px;padding:18px 20px;font-size:15px}
+.voice p{margin:0 0 .4em}
+.voice blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--line)}
+.note-s{font-size:13px;color:var(--muted)}
+
+.price{border:2px solid var(--ink);border-radius:10px;padding:26px 22px;text-align:center;margin-bottom:22px}
+.price .amt{font-family:var(--display);font-weight:900;font-size:clamp(34px,8vw,46px);line-height:1.2;margin:0 0 .2em;font-variant-numeric:tabular-nums}
+.price .amt small{font-size:15px;font-weight:700}
+.price p:last-child{margin:0;font-size:15px}
+.limited{border-left:4px solid var(--accent);padding:4px 0 4px 16px;margin-top:22px}
+.limited .note-s{margin-top:.4em}
+
+.faq h3{display:flex;gap:10px;margin-top:22px;margin-bottom:6px}
+.faq h3::before{content:"Q";color:var(--accent);font-family:var(--code)}
+.faq .a{padding-left:24px;font-size:15px}
+
+.closing p{font-size:16.5px}
+.closing .big{font-family:var(--display);font-weight:700;font-size:19px}
+.fine{font-size:12px;color:var(--muted);padding-top:24px!important;padding-bottom:28px!important}
+.fine p{margin:0 0 .3em}
+
+/* ---- note view ---- */
+.note-layout{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+@media (max-width:860px){.note-layout{grid-template-columns:1fr}.side{order:-1}}
+.side{position:sticky;top:80px;display:grid;gap:14px}
+@media (max-width:860px){.side{position:static}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;line-height:1.75}
+.panel h2{font-family:var(--display);font-size:16px;margin:0 0 10px}
+.panel ol,.panel ul{margin:0;padding-left:1.2em}
+.panel li{margin-bottom:.45em}
+.copybtn{width:100%;border:0;border-radius:8px;padding:13px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-size:15px}
+.copybtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:8px;font-weight:500;font-size:14px}
+.toast{margin-top:10px;font-size:13px;color:var(--muted);min-height:1.2em}
+.article{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:40px clamp(20px,5vw,56px);font-size:16px;line-height:2}
+.article .title{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
+.article h2{font-size:22px;font-weight:700;margin:1.8em 0 .6em;line-height:1.5;font-family:var(--body)}
+.article h3{font-size:18px;font-weight:700;margin:1.5em 0 .4em;line-height:1.5;font-family:var(--body)}
+.article p{margin:0 0 1em}
+.article blockquote{margin:0 0 1em;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted)}
+.article hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+.article ul,.article ol{padding-left:1.4em;margin:0 0 1em}
+.article>:first-child{margin-top:0}
+
+/* ---- LINE view ---- */
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px}
+.days button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px;cursor:pointer;text-align:left;line-height:1.35}
+.days button b{display:block;font-family:var(--display);font-size:14px}
+.days button span{font-size:11px;color:var(--muted)}
+.days button[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.days button[aria-selected="true"] b{color:var(--accent)}
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,4vw,28px) 20px;max-width:640px}
+.chat-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;font-size:13px;color:var(--muted);line-height:1.6}
+.chat-head strong{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
+.bubbles{display:grid;gap:14px;margin-bottom:6px}
+.bubble{position:relative;background:var(--ground);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:14px 16px 34px;white-space:pre-wrap;font-size:15px;line-height:1.75;max-width:92%;overflow-wrap:anywhere}
+.bubble.code{font-family:var(--code);font-size:14px;background:var(--prompt-bg);color:var(--prompt-ink);border-color:var(--prompt-bg)}
+.bubble .meta{position:absolute;right:10px;bottom:6px;display:flex;gap:10px;align-items:center;font-size:11px;color:var(--muted);white-space:normal}
+.bubble.code .meta{color:var(--prompt-dim)}
+.bubble .meta.over{color:#C0392B;font-weight:700}
+.bubble .meta button{border:1px solid currentColor;background:transparent;border-radius:999px;padding:1px 10px;font-size:11px;cursor:pointer;color:inherit}
+.bubble .who{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;white-space:normal}
+</style>
+
+<div class="bar"><div class="bar-in">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-lp" aria-selected="true" aria-controls="view-lp">デザインプレビュー</button>
+    <button role="tab" id="tab-note" aria-selected="false" aria-controls="view-note">note貼り付け用</button>
+    <button role="tab" id="tab-line" aria-selected="false" aria-controls="view-line">LINE配信用</button>
+  </div>
+  <label class="opt" for="sel-head">見出し
+    <select id="sel-head"><option value="A">案A 手軽さ</option><option value="B">案B 忙しい人へ</option><option value="C">案C 仕組みづくり</option></select>
+  </label>
+  <label class="opt" for="sel-lim">限定性
+    <select id="sel-lim"><option value="A">A サポート枠</option><option value="B">B 価格改定</option><option value="C">C 特典期限</option><option value="none">記載しない</option></select>
+  </label>
+</div></div>
+
+<main class="wrap">
+<div id="view-lp" role="tabpanel" aria-labelledby="tab-lp">
+<article class="lp" id="lp">
+
+<header class="hero">
+  <p class="eyebrow" data-skip>AI × note 副業講座</p>
+  <p class="lead" id="h-lead"></p>
+  <h1 id="h-main"></h1>
+  <p class="sub" id="h-sub"></p>
+  <ul class="chips">
+    <li>無料のAIツールだけでOK</li>
+    <li>最短当日〜1週間で1つ完成</li>
+    <li>30日間の個別チャットサポート</li>
+  </ul>
+  <div class="prompt" data-skip><span class="who">あなた → AI</span>副業・AI活用に興味がある初心者が抱えている悩みを20個、具体的にリストアップして<span class="caret"></span></div>
+  <p class="product">『たった5つのプロンプトで“売れるnote”が作れる講座〜知識ゼロ・文章力ゼロから月5万円の副収入を目指す最短ルート〜』</p>
+</header>
+
+<section>
+  <h2>こんなところで、止まっていませんか？</h2>
+  <p>毎日の仕事や家事、本当にお疲れさまです。<br>「副業を始めたい」と思いながら、こんなところで止まっていませんか？</p>
+  <ul class="checks">
+    <li>副業を始めたいけれど、<strong>まとまった時間が取れない</strong></li>
+    <li>ブログを書いてみたけれど、<strong>1記事に3時間もかかって挫折した</strong></li>
+    <li>AIが便利なのは聞くけれど、<strong>難しそうで自分に使いこなせるか不安</strong></li>
+    <li>そもそも<strong>自分に売れる知識や経験なんてない</strong>と思ってしまう</li>
+    <li>頑張って作っても、<strong>どうやって売ればいいのか分からない</strong></li>
+  </ul>
+  <p>実は、これはあなたの能力や根気のせいではありません。<br>多くの人がつまずくのは、次の2つを<strong>全部自分の頭だけでやろうとしている</strong>からです。</p>
+  <ol class="reasons">
+    <li><strong>ゼロからネタや文章をひねり出す</strong></li>
+    <li><strong>作ったあとの売り方を知らない</strong></li>
+  </ol>
+  <p>時間がない人ほど、この2つに体力を持っていかれて、最初の1つを完成させる前に力尽きてしまいます。</p>
+  <p>この講座は、その<mark><strong>「考える部分」をAIにまかせて、「売る流れ」を型として手に入れる</strong></mark>ためのものです。</p>
+</section>
+
+<section>
+  <h2>この講座で得られるもの</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>提供内容</th><th>あなたにとってのメリット</th></tr></thead>
+    <tbody>
+      <tr><td>ジャンル発掘プロンプト</td><td>「何を書けばいいか」で悩む時間がなくなります</td></tr>
+      <tr><td>商材作成プロンプト（目次・本文・タイトル）</td><td>白紙から書き始めずに、AIの下書きを整える作業から始められます</td></tr>
+      <tr><td>売れるnoteの構成テンプレート</td><td>文章が苦手でも、読まれやすい流れに沿って書けます</td></tr>
+      <tr><td>X投稿の型とネタ出しの方法</td><td>毎日の発信で「今日は何を投稿しよう」と迷わずに済みます</td></tr>
+      <tr><td>公式LINE 5日間ステップの台本</td><td>一度設定すれば、あなたが対応できない時間も自動で案内が届きます</td></tr>
+      <tr><td>使い回し・改善のノウハウ</td><td>2個目・3個目の商品を、1個目よりずっと短い時間で作れるようになります</td></tr>
+      <tr><td>30日間の個別チャットサポート</td><td>「これで合ってる？」をその場で確認でき、一人で行き詰まりません</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <p><strong>用意するのは、ChatGPTなどの無料のAIツールだけです。</strong><br>有料ツールの契約や、専門的なスキルは必要ありません。</p>
+  </div>
+</section>
+
+<section>
+  <h2>カリキュラム</h2>
+  <ol class="steps">
+    <li><span class="num" data-skip>Step<b>0</b></span>
+      <h3>Step 0｜オリエンテーション：全体の設計図を共有します</h3>
+      <ul><li>この講座のゴールと全体の流れ</li><li>Step1〜5の完成までのロードマップ（迷子にならないための地図）</li><li>用意するもの：無料のAIツールだけでOK</li></ul></li>
+    <li><span class="num" data-skip>Step<b>1</b></span>
+      <h3>Step 1｜「売れるジャンル」をAIで見つける</h3>
+      <ul><li>質問文をコピペするだけで「今求められている悩み・ジャンル」を洗い出します</li><li>例：「副業・AI活用に興味がある初心者が抱えている悩みを20個、具体的にリストアップして」</li><li>出てきた案から自分に合うものを選ぶための<strong>簡単チェックリスト付き</strong></li></ul></li>
+    <li><span class="num" data-skip>Step<b>2</b></span>
+      <h3>Step 2｜AIに“投げるだけ”で商品の中身をつくる</h3>
+      <ul><li>目次（骨組み）を自動で作るプロンプト</li><li>各章の本文を書かせるプロンプト（<strong>8〜9割できた状態の下書き</strong>から始められます）</li><li>「もっと分かりやすく」「初心者向けに」など、短い追加指示で質を上げるコツ</li><li>表紙・タイトル・キャッチコピーもAIで複数案出す方法</li></ul></li>
+    <li><span class="num" data-skip>Step<b>3</b></span>
+      <h3>Step 3｜「売れるnote」に整える構成術</h3>
+      <ul><li>購入につながりやすい黄金構成（悩み提起 → 共感 → 解決策 → 実績・根拠 → オファー）</li><li>見出し・導入文・購入ボタン前の一文まで、当てはめるだけのテンプレート</li><li>330円のお試しnoteと高単価商品、それぞれの構成の違いと作り方</li></ul></li>
+    <li><span class="num" data-skip>Step<b>4</b></span>
+      <h3>Step 4｜集客から販売までの自動導線をつくる</h3>
+      <ul><li>Xで知ってもらうための投稿の型と、投稿ネタをAIに考えてもらう方法</li><li>無料note → 330円note → 公式LINEへの誘導文テンプレート</li><li>公式LINE「5日間ステップ配信」の台本ひな形（何を・どの順番で・どんな文章で送るか）</li><li>高単価商品へ、押し売りにならない自然なご案内の仕方</li></ul></li>
+    <li><span class="num" data-skip>Step<b>5</b></span>
+      <h3>Step 5｜収益を仕組み化・継続化する</h3>
+      <ul><li>一度作った流れを使い回して、2個目・3個目の商品を短時間で作る方法</li><li>閲覧数・購入率の見方と、売れないときの改善チェックリスト</li><li>挫折しないための「今日やることリスト」（タスクを小さく分けて進めます）</li></ul></li>
+  </ol>
+</section>
+
+<section>
+  <h2>受講特典（5つ）</h2>
+  <div class="bonus">
+    <div><h3><span class="tag">特典①</span>コピペで完成する「商材自動生成プロンプト集」50選</h3>
+      <p>ジャンル発掘・目次作成・本文執筆・タイトル決めまで、商品づくりの全工程で使えるプロンプトをテーマ別に整理しました。空欄に自分の情報を入れるだけで、AIがすぐに文章にしてくれます。</p></div>
+    <div><h3><span class="tag">特典②</span>「売れるnote構成」穴埋めテンプレート（Word／Canva形式）</h3>
+      <p>無料note・330円note・高単価商品、それぞれの見出し構成をそのまま使えるテンプレートです。文字を打ち替えるだけで、購入につながりやすい記事の形が整います。</p></div>
+    <div><h3><span class="tag">特典③</span>告知用Xポスト「型紙」100選</h3>
+      <p>認知を広げる投稿・noteへの誘導・LINE登録への誘導など、目的別に分けた投稿のひな形集です。曜日ごとに当てはめれば、<strong>約1ヶ月分の投稿ネタ</strong>に困らなくなります。</p></div>
+    <div><h3><span class="tag">特典④</span>公式LINE 5日間ステップ「台本テンプレート」</h3>
+      <p>何日目に・どんな内容を・どんな文面で送るかを設計済みの配信シナリオです。文言を差し替えるだけで、ご自身の公式LINEにそのまま設定できます。</p></div>
+    <div><h3><span class="tag">特典⑤</span>30日間の個別チャットサポート＋進捗確認シート</h3>
+      <p>「これで合っていますか？」をいつでも質問できる伴走サポートです。いちばん挫折しやすい<strong>「最初の1つを完成させる」</strong>までを、一緒に進めていきます。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>受講された方の声</h2>
+  <div class="voices">
+    <div class="voice">
+      <p><strong><span class="ph">〔お名前（ニックネーム可）〕</span>さん／<span class="ph">〔〇〇代・ご職業〕</span></strong></p>
+      <p>受講前：<span class="ph">〔例：ブログを始めたが続かなかった〕</span></p>
+      <blockquote><span class="ph">〔ご感想本文をここに入れる〕</span></blockquote>
+      <p>受講後：<span class="ph">〔例：初めての330円noteを公開できた〕</span></p>
+    </div>
+    <div class="voice">
+      <p><strong><span class="ph">〔お名前（ニックネーム可）〕</span>さん／<span class="ph">〔〇〇代・ご職業〕</span></strong></p>
+      <p>受講前：<span class="ph">〔受講前の状況〕</span></p>
+      <blockquote><span class="ph">〔ご感想本文をここに入れる〕</span></blockquote>
+      <p>受講後：<span class="ph">〔受講後の変化〕</span></p>
+    </div>
+    <div class="voice">
+      <p><strong><span class="ph">〔お名前（ニックネーム可）〕</span>さん／<span class="ph">〔〇〇代・ご職業〕</span></strong></p>
+      <p>受講前：<span class="ph">〔受講前の状況〕</span></p>
+      <blockquote><span class="ph">〔ご感想本文をここに入れる〕</span></blockquote>
+      <p>受講後：<span class="ph">〔受講後の変化〕</span></p>
+    </div>
+  </div>
+  <p class="note-s" style="margin-top:12px">※ご感想は個人の体験であり、同じ成果を保証するものではありません。</p>
+</section>
+
+<section>
+  <h2>受講料</h2>
+  <div class="price">
+    <p class="amt">29,800円<small>（税込）</small></p>
+    <p>講座本編（Step0〜5）＋ 特典①〜⑤ すべて込み</p>
+  </div>
+  <p>たとえば、はじめて作った330円のnoteが月に数十本売れるようになったり、そこから高単価商品のご購入が1件あったりすれば、受講料を回収できる計算になります。</p>
+  <p>ただし、<strong>売上は取り組む量やジャンル、発信の続け方によって大きく変わります。</strong>「必ず稼げる」とはお約束できません。そのぶん、最初の1つを完成させて公開するところまでは、サポートでしっかり伴走します。</p>
+  <div class="limited" id="limited"></div>
+</section>
+
+<section class="faq">
+  <h2>よくあるご質問</h2>
+  <h3>パソコンやAIに詳しくなくても大丈夫ですか？</h3>
+  <p class="a">はい、大丈夫です。講座のプロンプトはコピペで使える形にしてあり、AIツールの登録方法からご説明しています。分からない点は、30日間の個別チャットサポートでいつでもご質問いただけます。</p>
+  <h3>1日どれくらいの時間が必要ですか？</h3>
+  <p class="a">目安は1日30分〜1時間ほどです。Step5の「今日やることリスト」でタスクを細かく分けているので、スキマ時間に少しずつ進められます。早い方は当日〜1週間ほどで最初の商品が完成しますが、ご自身のペースで進めていただいて問題ありません。</p>
+  <h3>有料のAIツールは必要ですか？</h3>
+  <p class="a">必要ありません。ChatGPTなどの無料版で進められるように作っています。有料版を使うと作業が少し速くなることはありますが、必須ではありません。</p>
+  <h3>本当に稼げるようになりますか？</h3>
+  <p class="a">正直にお伝えすると、収益はジャンルや発信量、続けた期間によって変わるため、金額のお約束はできません。この講座でお約束できるのは、「売るための商品と導線を、迷わずに形にできる状態」になることです。そこから先は、Step5の改善チェックリストとサポートで、一緒に数字を見ながら調整していきます。</p>
+  <h3>自分に売れる知識や実績がなくても大丈夫ですか？</h3>
+  <p class="a">はい。Step1で「今求められている悩み」をAIと一緒に洗い出し、そのなかからご自身の経験や関心に合うものを選んでいきます。専門家でなくても、「少し先を歩いている人」として役に立てるテーマは意外と多いものです。（※ご自身が経験していないことを、経験したように書くことはおすすめしていません。）</p>
+</section>
+
+<section class="closing">
+  <h2>最後に</h2>
+  <p>ここまで読んでくださって、ありがとうございます。</p>
+  <p>「やってみたい気持ちはあるけれど、自分にできるか不安」<br>そう感じていらっしゃるなら、それはとても自然なことです。</p>
+  <p>でも、この講座では<strong>白紙から考え始める必要はありません。</strong><br>AIが下書きを出し、テンプレートが形を整え、サポートが迷ったときに声をかけます。<br>あなたにお願いしたいのは、<mark><strong>毎日少しずつ手を動かすことだけ</strong></mark>です。</p>
+  <p class="big">1ヶ月後、<br>「副業を始めたいな」と思い続けている自分と、<br>「自分の商品が1つ、世の中に出ている」自分。</p>
+  <p>どちらでいたいかを、ぜひ一度考えてみてください。</p>
+  <p>最初の1つが形になるまで、責任をもって伴走します。<br>お会いできるのを楽しみにしています。</p>
+  <p data-note-only hidden><strong>▼ 講座のお申し込みはこちら（29,800円・特典5つ付き）▼</strong></p>
+  <a class="btn" href="#" data-skip onclick="return false">講座に申し込む <small>29,800円・特典5つ付き</small></a>
+</section>
+
+<footer class="fine">
+  <p>※本講座は収益を保証するものではありません。成果には個人差があります。</p>
+  <p>※特定商取引法に基づく表記：<span class="ph">〔販売者名・連絡先・返金ポリシー等へのリンク〕</span></p>
+</footer>
+
+</article>
+</div>
+
+<div id="view-note" role="tabpanel" aria-labelledby="tab-note" hidden>
+  <div class="note-layout">
+    <div class="article" id="note-article"></div>
+    <aside class="side">
+      <div class="panel">
+        <button class="copybtn" id="copy-rich">書式付きでコピー</button>
+        <button class="copybtn ghost" id="copy-plain">テキストのみコピー</button>
+        <p class="toast" id="toast" role="status"></p>
+      </div>
+      <div class="panel">
+        <h2>noteへの貼り付け手順</h2>
+        <ol>
+          <li>noteで「テキスト」を新規作成し、タイトル欄に講座名を入力します。</li>
+          <li>「書式付きでコピー」を押して、本文欄に貼り付けます。大見出し・小見出し・太字・箇条書き・引用はそのまま残ります。</li>
+          <li><span class="ph">〔 〕</span>の部分を実際の内容に置き換えます（お客様の声・限定条件・特商法表記）。</li>
+          <li>有料記事として販売する場合は、価格を29,800円に設定し、「ここから有料」の境界線を「▼ 講座のお申し込みはこちら ▼」の直後に置きます。</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>note用に変えている点</h2>
+        <ul>
+          <li>noteは表に対応していないため、「得られるもの」の表は箇条書きにしています。</li>
+          <li>申込ボタンは、noteの購入ボタンへ案内する一文に置き換えています。</li>
+          <li>上部の「見出し」「限定性」の選択内容が反映されます。</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h2>公開前のチェック</h2>
+        <ul>
+          <li>限定性は、実際の運用と同じ内容だけにする（事実と違う「残りわずか」は有利誤認のおそれがあります）</li>
+          <li>お客様の声は実際のものだけを、許可を得て掲載する</li>
+          <li>実績の数字は、根拠を示せるものだけにする</li>
+          <li>特定商取引法に基づく表記を用意する</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="view-line" role="tabpanel" aria-labelledby="tab-line" hidden>
+  <div class="note-layout">
+    <div>
+      <div class="days" id="days" role="tablist" aria-label="配信日"></div>
+      <div class="chat">
+        <div class="chat-head" id="chat-head"></div>
+        <div class="bubbles" id="bubbles"></div>
+        <button class="copybtn ghost" id="copy-day">この日の吹き出しをまとめてコピー</button>
+        <p class="toast" id="toast-line" role="status"></p>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="panel">
+        <h2>配信の設定メモ</h2>
+        <ol>
+          <li>公式LINEの管理画面で「ステップ配信」を作り、起点を「友だち追加」にします。</li>
+          <li>左の日程どおりに、1日ずつメッセージを登録します。吹き出しは1つずつ「コピー」で貼り付けられます。</li>
+          <li>3日目の「やってみた」には、キーワード応答を設定して「自動応答」の文面を返します。</li>
+          <li>締切前日のリマインドは、上部の「限定性」で「記載しない」以外を選んだときだけ表示されます。</li>
+        </ol>
+      </div>
+      <div class="panel">
+        <h2>書き方のルール</h2>
+        <ul>
+          <li>1吹き出しの文字数は右下に表示しています。長くなったら吹き出しを分けてください。</li>
+          <li>1日の吹き出しは3つ以内にしています。</li>
+          <li><span class="ph">〔 〕</span>は、ご自身の名前・URL・配信時刻・実例に置き換えてください。</li>
+          <li>残り枠や締切は、実際の状況と同じ内容だけを送ってください。</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</div>
+</main>
+
+<script>
+const HEADS={
+  A:{lead:"「何を書けばいいか分からない」から卒業。",main:"コピペで使える5つのプロンプトで、あなたの<mark>“最初のnote商品”を1週間で形にする</mark>講座",sub:"知識ゼロ・文章力ゼロからでも、AIと一緒に進めれば大丈夫です。"},
+  B:{lead:"1記事に3時間かけていたあなたへ。",main:"考えるのはAIにまかせて、<mark>あなたは「選ぶだけ」。</mark>",sub:"知識ゼロ・文章力ゼロから始める、note副業の最短ルート"},
+  C:{lead:"作って終わりにしない。",main:"「商品づくり → X集客 → 公式LINEでの販売」までを<mark>1つの流れで学べる</mark>講座",sub:"AI×note収益化を、はじめての方向けに一歩ずつ。"}
+};
+const LIMS={
+  A:'<p><strong>個別サポートは<span class="ph">〔〇〇名〕</span>までとさせていただきます。</strong></p><p>特典⑤の個別チャットサポートは、一人ひとりにきちんと返信できる範囲でお受けしたいため、人数に上限を設けています。枠が埋まった時点で、サポートなしのプランのみのご案内に切り替えます。</p>',
+  B:'<p><strong><span class="ph">〔〇月〇日〕</span>以降は<span class="ph">〔〇〇,〇〇〇円〕</span>に価格を改定する予定です。</strong></p><p>内容の追加に合わせた改定です。現在の価格でご購入いただいた方は、今後追加するコンテンツも追加料金なしでご覧いただけます。</p>',
+  C:'<p><strong>特典<span class="ph">〔③・④〕</span>は、<span class="ph">〔〇月〇日〕</span>までにお申し込みの方への提供となります。</strong></p>'
+};
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+function applyHead(){
+  const h=HEADS[$('sel-head').value];
+  $('h-lead').textContent=h.lead;$('h-main').innerHTML=h.main;$('h-sub').textContent=h.sub;
+}
+function applyLim(){
+  const v=$('sel-lim').value, el=$('limited');
+  if(v==='none'){el.hidden=true;el.innerHTML='';}
+  else{el.hidden=false;el.innerHTML=LIMS[v]+'<p class="note-s">※実際の運用と同じ内容だけを記載してください。</p>';}
+}
+
+/* Convert the LP into the subset of HTML note's editor keeps on paste */
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function inline(n){
+  if(n.nodeType===3)return esc(n.textContent.replace(/\s+/g,' '));
+  if(n.nodeType!==1||n.hidden&&!n.hasAttribute('data-note-only')||n.hasAttribute('data-skip'))return '';
+  const t=n.tagName, inner=[...n.childNodes].map(inline).join('');
+  if(t==='STRONG'||t==='B')return '<strong>'+inner+'</strong>';
+  if(t==='BR')return '<br>';
+  return inner;
+}
+function block(n){
+  if(n.nodeType===3)return n.textContent.trim()?'<p>'+esc(n.textContent.trim())+'</p>':'';
+  if(n.nodeType!==1)return '';
+  if(n.hasAttribute('data-skip'))return '';
+  if(n.hidden&&!n.hasAttribute('data-note-only'))return '';
+  if(n.classList.contains('note-s')&&n.parentElement.id==='limited')return '';
+  const t=n.tagName, kids=()=>[...n.childNodes].map(block).join('');
+  const txt=()=>[...n.childNodes].map(inline).join('').trim();
+  switch(t){
+    case 'H1':case 'H2':return '<h2>'+n.textContent.replace(/\s+/g,' ').trim()+'</h2>';
+    case 'H3':case 'H4':{
+      const tag=n.querySelector('.tag');
+      const rest=[...n.childNodes].filter(c=>c!==tag).map(c=>c.textContent).join('').trim();
+      let s=(tag?tag.textContent+'：':'')+rest;
+      if(n.closest('.faq'))s='Q. '+s;
+      return '<h3>'+esc(s)+'</h3>';}
+    case 'P':{
+      const s=txt(); if(!s)return '';
+      return '<p>'+(n.classList.contains('a')?'A. ':'')+s+'</p>';}
+    case 'UL':case 'OL':
+      if(n.classList.contains('steps'))return kids();
+      return '<'+t.toLowerCase()+'>'+[...n.children].map(li=>'<li>'+[...li.childNodes].map(inline).join('').trim()+'</li>').join('')+'</'+t.toLowerCase()+'>';
+    case 'LI':return kids();
+    case 'BLOCKQUOTE':return '<blockquote>'+txt()+'</blockquote>';
+    case 'TABLE':
+      return '<ul>'+[...n.tBodies[0].rows].map(r=>'<li><strong>'+esc(r.cells[0].textContent)+'</strong>：'+esc(r.cells[1].textContent)+'</li>').join('')+'</ul>';
+    case 'SECTION':case 'FOOTER':return '<hr>'+kids();
+    case 'A':case 'SPAN':case 'THEAD':return '';
+    default:
+      if(n.classList.contains('voice'))return kids()+'<p></p>';
+      return kids();
+  }
+}
+function noteHtml(){return block($('lp')).replace(/^<hr>/,'').replace(/<p><\/p>/g,'');}
+function noteText(){
+  const d=document.createElement('div');d.innerHTML=noteHtml();
+  return [...d.children].map(e=>{
+    const t=e.tagName;
+    if(t==='H2')return '\n■ '+e.textContent+'\n';
+    if(t==='H3')return '\n▶ '+e.textContent;
+    if(t==='HR')return '\n――――――――――';
+    if(t==='UL'||t==='OL')return [...e.children].map((li,i)=>(t==='OL'?(i+1)+'. ':'・')+li.textContent).join('\n');
+    if(t==='BLOCKQUOTE')return '「'+e.textContent+'」';
+    return e.innerHTML.replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+  }).join('\n').trim();
+}
+function renderNote(){$('note-article').innerHTML='<p class="title">タイトル欄：たった5つのプロンプトで“売れるnote”が作れる講座</p>'+noteHtml();}
+
+function toast(m){$('toast').textContent=m;}
+function selectArticle(){
+  const r=document.createRange();r.selectNodeContents($('note-article'));
+  const s=getSelection();s.removeAllRanges();s.addRange(r);
+}
+$('copy-rich').addEventListener('click',async()=>{
+  const html=noteHtml(),text=noteText();
+  try{
+    if(!window.ClipboardItem)throw 0;
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+    toast('コピーしました。noteの本文欄に貼り付けてください。');
+  }catch(e){
+    selectArticle();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    toast(ok?'コピーしました。noteの本文欄に貼り付けてください。':'自動でコピーできませんでした。左の記事を選択したので、⌘C（Ctrl+C）でコピーしてください。');
+  }
+});
+$('copy-plain').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(noteText());toast('テキストをコピーしました。見出しはnote上で設定してください。');}
+  catch(e){selectArticle();toast('自動でコピーできませんでした。記事を選択したので、⌘C（Ctrl+C）でコピーしてください。');}
+});
+
+/* ---- LINE step messages ---- */
+const LINE_LIM={
+  A:'※個別サポートは〔〇〇名〕までとさせていただいています。枠が埋まった時点で、サポートなしのプランのみのご案内に切り替えます。',
+  B:'※〔〇月〇日〕以降は〔〇〇,〇〇〇円〕に価格を改定する予定です。今の価格でお申し込みいただいた方は、今後追加するコンテンツも追加料金なしでご覧いただけます。',
+  C:'※特典〔③・④〕は、〔〇月〇日〕までにお申し込みの方への提供です。'
+};
+const LINE_REMIND={
+  A:'こんばんは、〔あなたの名前〕です。\n\n先日ご案内した講座の個別サポート枠が、残り〔〇名〕になりました。\n\n枠が埋まった後も講座にはお申し込みいただけますが、サポートなしのプランになります。\n\n迷っている方の参考になればと思い、お知らせしました。\n\n▼講座の詳細はこちら\n〔講座ページのURL〕',
+  B:'こんばんは、〔あなたの名前〕です。\n\n〔〇月〇日〕から、講座の価格を〔〇〇,〇〇〇円〕に改定します。\n今の価格（29,800円）でのお申し込みは、〔〇月〇日 〇時〕までです。\n\n迷っている方の参考になればと思い、お知らせしました。\n\n▼講座の詳細はこちら\n〔講座ページのURL〕',
+  C:'こんばんは、〔あなたの名前〕です。\n\n講座の特典〔③・④〕は、〔〇月〇日〕までにお申し込みの方が対象です。\n\n講座そのものは期限後もお申し込みいただけますが、この2つの特典はつかなくなります。\n\n迷っている方の参考になればと思い、お知らせしました。\n\n▼講座の詳細はこちら\n〔講座ページのURL〕'
+};
+function lineDays(){
+  const lim=$('sel-lim').value;
+  const days=[
+    {tab:'1日目',when:'友だち追加の直後',title:'あいさつと5日間の流れ',goal:'安心して読み進めてもらう',b:[
+      '友だち追加ありがとうございます！\n〔あなたの名前〕です。\n\nこのLINEでは、「AIを使って、知識ゼロ・文章力ゼロから自分のnote商品をつくる方法」を、5日間に分けてお届けします。\n\n【これからお届けする内容】\n1日目：自己紹介とこのLINEについて\n2日目：副業が続かない本当の理由\n3日目：AIに「考える部分」をまかせる方法\n4日目：作った商品を売る流れの全体像\n5日目：講座のご案内\n\n毎日〔20時〕ごろにお届けします。1通3分ほどで読めるので、スキマ時間にどうぞ。',
+      '少しだけ自己紹介させてください。\n\n〔以前の状況（例：会社員で子育て中、副業に使える時間は1日30分ほどだった など）〕\n\n〔AIとnoteを使い始めてからの変化（事実のみ）〕\n\n同じように「時間がない」「文章が苦手」という方の力になれたらと思い、このLINEを始めました。',
+      '登録のお礼に、特典をお渡しします。\n\n🎁〔登録特典の名前（例：ジャンル発掘プロンプト3選）〕\n▼受け取りはこちら\n〔特典のURL〕\n\n質問や感想は、このトークにそのまま送ってくださいね。すべて目を通しています。'
+    ]},
+    {tab:'2日目',when:'1日後 〔20:00〕',title:'副業が続かない本当の理由',goal:'悩みに共感し、原因を言葉にする',b:[
+      'こんばんは、〔あなたの名前〕です。\n\n今日は「副業が続かない本当の理由」についてお話しします。\n\nこんな経験はありませんか？\n\n・ブログを書いてみたけど、1記事に3時間かかった\n・何を書けばいいか分からず、手が止まった\n・作ってはみたけど、売り方が分からなかった',
+      '実はこれ、能力や根気の問題ではないんです。\n\n多くの人がつまずくのは、\n\n① ゼロからネタや文章をひねり出す\n② 作ったあとの売り方を知らない\n\nこの2つを、全部自分の頭だけでやろうとしているから。\n\n時間がない人ほど、ここで体力を使い切って、最初の1つを完成させる前に力尽きてしまいます。',
+      '逆に言えば、\n\n①は AI にまかせる\n②は「型」を使う\n\nこの2つを押さえるだけで、進み方がかなり変わります。\n\n明日は、①の「AIにまかせる」を実際にやってみます。スマホだけでできるので、楽しみにしていてくださいね。'
+    ]},
+    {tab:'3日目',when:'2日後 〔20:00〕',title:'AIに考える部分をまかせる',goal:'小さな「できた」を体験してもらう',b:[
+      'こんばんは、〔あなたの名前〕です。\n\n今日は約束どおり、AIに「考える部分」をまかせてみましょう。\n\n用意するのは、無料のChatGPTだけです。\n次の吹き出しの文章を長押ししてコピーし、ChatGPTにそのまま貼り付けて送ってみてください。',
+      {code:true,text:'副業・AI活用に興味がある初心者が抱えている悩みを20個、具体的にリストアップして'},
+      'どうでしたか？\n\n自分で考えたら30分はかかりそうな悩みのリストが、数秒で出てきたと思います。\n\nこの中に「これ、昔の自分も悩んでた」と思うものがあれば、それがあなたの商品のタネになります。\n\nやってみた方は「やってみた」とだけ返信してくださいね。リストから選ぶときのコツをお送りします。'
+    ]},
+    {tab:'自動応答',when:'「やってみた」と返信があったとき',title:'キーワード応答：やってみた',goal:'行動してくれた人に、すぐ次のヒントを渡す',b:[
+      '試してくださってありがとうございます！\n\nリストから選ぶときのコツは3つです。\n\n① 自分も経験したことがある悩み\n② 今でも身近な人が困っている悩み\n③ 解決までの手順を、自分の言葉で説明できる悩み\n\n2つ以上当てはまるものが、あなたの商品のタネの候補です。\n\n明日は、そのタネを「売れる形」にする流れをお話ししますね。'
+    ]},
+    {tab:'4日目',when:'3日後 〔20:00〕',title:'売る流れの全体像',goal:'仕組みのイメージを持ってもらい、講座を予告する',b:[
+      'こんばんは、〔あなたの名前〕です。\n\n今日は、作った商品を「売る流れ」の全体像をお話しします。\n\n流れはシンプルで、この4段階です。\n\n① Xで知ってもらう\n② 無料noteで役に立つ情報を届ける\n③ 330円のお試しnoteで、もう一歩深く\n④ 公式LINEで、じっくり信頼関係をつくる\n\n実は、いま読んでいただいているこのLINEも④にあたります。',
+      '一度この流れを作っておけば、あなたが仕事や家事をしている間にも、noteやLINEが案内を続けてくれます。\n\nもちろん、最初から売れるとは限りません。数字を見ながら少しずつ直していくことは必要です。\n\nそれでも、「毎回ゼロから頑張る」状態からは抜け出せます。',
+      '〔受講者の声、またはご自身の実例を1つ（実際のものだけ）〕\n\n明日は、ここまでお話しした内容を順番どおりに学べる講座のご案内をさせてください。\n\n興味がなければ、読み流していただいて大丈夫です。'
+    ]},
+    {tab:'5日目',when:'4日後 〔20:00〕',title:'講座のご案内',goal:'押しつけずに、講座の内容と価格を正直に伝える',b:[
+      'こんばんは、〔あなたの名前〕です。\n5日間読んでくださって、ありがとうございました。\n\n今日は、お約束していた講座のご案内です。\n\n『たった5つのプロンプトで“売れるnote”が作れる講座』\n\n知識ゼロ・文章力ゼロから、\n・AIで商品の中身をつくる\n・売れるnoteの形に整える\n・X → note → 公式LINEの販売の流れをつくる\nまでを、Step0〜5の順番どおりに進められる講座です。\n\n用意するのは、無料のAIツールだけです。',
+      '【受講特典】\n① 商材自動生成プロンプト集 50選\n② 売れるnote構成 穴埋めテンプレート\n③ 告知用Xポスト型紙 100選\n④ 公式LINE 5日間ステップ台本テンプレート\n⑤ 30日間の個別チャットサポート\n\n【受講料】29,800円（税込）\n\n正直にお伝えすると、売上は取り組む量やジャンルによって変わるので、「必ず稼げる」とはお約束できません。\n\nお約束できるのは、「売るための商品と流れを、迷わず形にできる状態」になることです。いちばん挫折しやすい「最初の1つを完成させる」までは、⑤のサポートで一緒に進めます。',
+      (lim!=='none'?LINE_LIM[lim]+'\n\n':'')+'▼講座の詳しい内容はこちら\n〔講座ページのURL〕\n\n「自分にもできるかな」と迷っている方は、このトークで気軽に質問してくださいね。\n\n無理におすすめすることはしません。あなたに合うかどうか、一緒に考えます。'
+    ]}
+  ];
+  if(lim!=='none')days.push({tab:'締切前日',when:'締切・枠の上限の前日',title:'リマインド',goal:'迷っている人に、期限を事実のまま伝える',b:[LINE_REMIND[lim]]});
+  return days;
+}
+let curDay=0;
+const phHtml=s=>esc(s).replace(/〔[^〕]*〕/g,m=>'<span class="ph">'+m+'</span>');
+const bText=b=>typeof b==='string'?b:b.text;
+function renderLine(){
+  const days=lineDays(); if(curDay>=days.length)curDay=0;
+  $('days').innerHTML=days.map((d,i)=>'<button role="tab" aria-selected="'+(i===curDay)+'" data-i="'+i+'"><b>'+d.tab+'</b><span>'+esc(d.when)+'</span></button>').join('');
+  const d=days[curDay];
+  $('chat-head').innerHTML='<strong>'+esc(d.title)+'</strong>配信タイミング：'+phHtml(d.when)+'<br>ねらい：'+esc(d.goal);
+  $('bubbles').innerHTML=d.b.map((b,i)=>{
+    const t=bText(b), n=[...t].length, over=n>500;
+    return '<div class="bubble'+(b.code?' code':'')+'" data-i="'+i+'"><span class="who">吹き出し '+(i+1)+'/'+d.b.length+'</span><span class="txt">'+phHtml(t)+'</span><span class="meta'+(over?' over':'')+'">'+n+'文字'+(over?'（長いので分けてください）':'')+'<button data-copy="'+i+'">コピー</button></span></div>';
+  }).join('');
+  $('toast-line').textContent='';
+}
+function selectEl(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);}
+async function copyText(text,el,okMsg){
+  try{await navigator.clipboard.writeText(text);$('toast-line').textContent=okMsg;}
+  catch(e){selectEl(el);$('toast-line').textContent='自動でコピーできませんでした。文面を選択したので、⌘C（Ctrl+C）でコピーしてください。';}
+}
+$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;curDay=+b.dataset.i;renderLine();});
+$('bubbles').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-copy]');if(!b)return;
+  const i=+b.dataset.copy, d=lineDays()[curDay];
+  copyText(bText(d.b[i]),b.closest('.bubble').querySelector('.txt'),'吹き出し'+(i+1)+'をコピーしました。');
+});
+$('copy-day').addEventListener('click',()=>{
+  const d=lineDays()[curDay];
+  copyText(d.b.map(bText).join('\n\n――――――――――\n\n'),$('bubbles'),'この日の吹き出しをコピーしました（区切り線の位置で吹き出しを分けてください）。');
+});
+
+const VIEWS=['lp','note','line'];
+function showTab(which){
+  if(!VIEWS.includes(which))which='lp';
+  VIEWS.forEach(v=>{$('tab-'+v).setAttribute('aria-selected',v===which);$('view-'+v).hidden=v!==which;});
+  if(which==='note')renderNote();
+  if(which==='line')renderLine();
+  store.set('lp-tab',which);
+}
+VIEWS.forEach(v=>$('tab-'+v).addEventListener('click',()=>showTab(v)));
+['sel-head','sel-lim'].forEach(id=>{
+  const saved=store.get(id);if(saved&&[...$(id).options].some(o=>o.value===saved))$(id).value=saved;
+  $(id).addEventListener('change',()=>{store.set(id,$(id).value);applyHead();applyLim();renderNote();renderLine();});
+});
+applyHead();applyLim();
+const h=location.hash.slice(1);
+showTab(VIEWS.includes(h)?h:(store.get('lp-tab')||'lp'));
+</script>
+
+</body></html>
