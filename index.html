@@ -1,622 +1,477 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>売れるnote講座LP</title>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>towaco｜恋のモヤモヤに、月あかりを。</title>
+<meta name="claude:search" content="恋愛に悩む人のためのタロット鑑定ランディングページ。数秘術のライフパスとタロット2枚で気持ちを整える鑑定を紹介し、3択カードでメッセージを受け取る体験ができる。夜空に月と星がゆっくり光る、ミッドナイトとラベンダーの幻想的なデザイン。占いサロン、タロットLP、恋愛鑑定サイト。">
+<meta name="description" content="恋のモヤモヤに、月あかりを。数秘術×タロット2枚で、あなたの恋にそっと寄り添うtowacoの鑑定。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=M+PLUS+1+Code:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap">
 <style>
 :root{
-  --ground:#F4F6F3; --paper:#FFFFFF; --ink:#1C2426; --muted:#5A6567; --line:#DCE1DD;
-  --accent:#2B47A0; --accent-ink:#FFFFFF; --accent-soft:#E7ECFA;
-  --marker:#FFE27A; --ph-bg:#FFF1C4; --ph-ink:#6E5200;
-  --prompt-bg:#1E2630; --prompt-ink:#E8EEF2; --prompt-dim:#8A98A6;
-  --display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  --body:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  --code:"M PLUS 1 Code",ui-monospace,"SFMono-Regular",Menlo,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --ground:#111516; --paper:#192022; --ink:#E5EBE9; --muted:#9AA6A4; --line:#2B3437;
-    --accent:#93A8FF; --accent-ink:#0F1733; --accent-soft:#222C4A;
-    --marker:rgba(255,214,90,.34); --ph-bg:#3A3214; --ph-ink:#F2D67A;
-    --prompt-bg:#0B0F12; --prompt-ink:#E8EEF2; --prompt-dim:#7D8B98;
-  }
-}
-:root[data-theme="dark"]{
   color-scheme:dark;
-  --ground:#111516; --paper:#192022; --ink:#E5EBE9; --muted:#9AA6A4; --line:#2B3437;
-  --accent:#93A8FF; --accent-ink:#0F1733; --accent-soft:#222C4A;
-  --marker:rgba(255,214,90,.34); --ph-bg:#3A3214; --ph-ink:#F2D67A;
-  --prompt-bg:#0B0F12; --prompt-ink:#E8EEF2; --prompt-dim:#7D8B98;
+  --night:#25295A; --night2:#1B1E45; --lav:#7A6AAE; --mauve:#C9A9C4; --pearl:#F8F4EF; --gold:#E6CDA0;
+  --ink:#2E2F55; --soft:#5C5A80;
+  --mincho:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+  --latin:"Cormorant Garamond","Shippori Mincho",serif;
 }
-*{box-sizing:border-box}
-body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.9;margin:0}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--night2);color:var(--pearl);font:400 16px/2 var(--mincho);letter-spacing:.06em;overflow-x:clip;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,p{margin:0;font-weight:400;word-break:auto-phrase}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.in{max-width:1040px;margin:0 auto;padding-inline:clamp(20px,5vw,40px)}
+section{padding-block:clamp(72px,12vw,128px);position:relative}
+.ttl{text-align:center;margin-bottom:clamp(36px,6vw,56px)}
+.ttl small{display:block;font:italic 300 18px/1 var(--latin);letter-spacing:.12em;color:var(--gold);margin-bottom:14px}
+.ttl h2{font-size:clamp(23px,4.6vw,32px);line-height:1.6}
+.ttl p{margin-top:18px;font-size:15px;opacity:.85}
+.light{background:var(--pearl);color:var(--ink)}
+.light .ttl small{color:var(--lav)}
+.mist{background:linear-gradient(180deg,var(--pearl),#EFE6EE)}
 
-/* ---- toolbar ---- */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--ground) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.bar-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
-.tabs{display:flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px}
-.tabs button{border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted)}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--ground)}
-.opt{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
-.opt select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}
+/* ---- stars ---- */
+.sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky canvas{width:100%;height:100%;display:block}
 
-.wrap{padding-inline:16px;padding-block:32px 80px}
+/* ---- hero ---- */
+.hero{min-height:100svh;padding:calc(env(safe-area-inset-top,0px) + 28px) 0 64px;display:grid;align-content:center;
+  background:radial-gradient(120% 80% at 70% 18%,#3A3A78 0%,var(--night) 45%,var(--night2) 100%);overflow:hidden}
+.logo{position:absolute;top:calc(env(safe-area-inset-top,0px) + 22px);left:50%;translate:-50% 0;font:300 26px/1 var(--latin);letter-spacing:.32em;color:var(--gold);z-index:2}
+.hero .in{position:relative;z-index:1;display:grid;gap:28px;justify-items:center;text-align:center}
+.moon{width:min(62vw,300px);aspect-ratio:1;position:relative;margin-top:40px}
+.moon::before{content:"";position:absolute;inset:-45%;border-radius:50%;
+  background:radial-gradient(circle,rgba(230,205,160,.35) 0%,rgba(201,169,196,.18) 35%,transparent 68%);animation:glow 7s ease-in-out infinite}
+.moon svg{position:relative;width:100%;height:100%;animation:drift 12s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.65;scale:.96}50%{opacity:1;scale:1.05}}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hero h1{font-size:clamp(28px,7.4vw,52px);line-height:1.55;letter-spacing:.12em;text-shadow:0 0 28px rgba(230,205,160,.35)}
+.hero h1 span{display:inline-block}
+.lead{font-size:clamp(14px,3.6vw,16px);line-height:2.2;opacity:.9}
+.hcards{position:absolute;inset:0;pointer-events:none}
+.hcards i{position:absolute;width:clamp(46px,9vw,80px);aspect-ratio:3/5;border-radius:8px;border:1px solid rgba(230,205,160,.55);
+  background:linear-gradient(160deg,rgba(122,106,174,.55),rgba(37,41,90,.7));box-shadow:0 0 24px rgba(201,169,196,.25);animation:float 9s ease-in-out infinite}
+.hcards i::after{content:"☾";position:absolute;inset:0;display:grid;place-items:center;color:var(--gold);font-size:clamp(14px,2.4vw,22px);opacity:.8}
+.hcards i:nth-child(1){left:6%;top:22%;rotate:-14deg}
+.hcards i:nth-child(2){right:7%;top:30%;rotate:12deg;animation-delay:-3s}
+.hcards i:nth-child(3){left:8%;bottom:6%;rotate:8deg;animation-delay:-6s;opacity:.7}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.scrollhint{margin-top:12px;font:italic 300 14px/1 var(--latin);letter-spacing:.2em;color:var(--mauve);text-decoration:none}
+.scrollhint::after{content:"";display:block;width:1px;height:40px;margin:12px auto 0;background:linear-gradient(var(--mauve),transparent);animation:line 2.6s ease-in-out infinite}
+@keyframes line{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* ---- LP preview ---- */
-.lp{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:4px}
-.lp section,.lp header,.lp footer{padding:48px clamp(20px,6vw,64px)}
-.lp section+section{border-top:1px solid var(--line)}
-.lp h1,.lp h2,.lp h3{font-family:var(--display);text-wrap:balance;line-height:1.45;margin:0}
-.lp h2{font-size:clamp(22px,4.4vw,28px);font-weight:900;margin-bottom:20px}
-.lp h3{font-size:18px;font-weight:700}
-.lp p{margin:0 0 1em}
-.lp ul,.lp ol{margin:0 0 1em;padding-left:1.3em}
-mark{background:linear-gradient(transparent 58%,var(--marker) 58%);color:inherit;padding:0 .1em}
-.ph{background:var(--ph-bg);color:var(--ph-ink);border-radius:3px;padding:0 .25em;font-size:.95em}
-.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:10px}
+/* ---- reveal ---- */
+.rv{opacity:0;translate:0 22px;filter:blur(4px);transition:opacity 1.2s ease,translate 1.2s ease,filter 1.2s ease}
+.rv.on{opacity:1;translate:0 0;filter:none}
 
-.hero{padding-top:56px}
-.hero .lead{font-family:var(--display);font-weight:700;font-size:17px;color:var(--muted);margin-bottom:8px}
-.hero h1{font-size:clamp(26px,5.6vw,38px);font-weight:900;letter-spacing:.01em}
-.hero .sub{margin-top:14px;font-size:17px}
-.hero .product{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:12px;margin-top:22px}
-.chips{list-style:none;padding:0!important;display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0!important}
-.chips li{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--ground)}
+/* ---- worries ---- */
+.worries{display:grid;gap:14px;max-width:720px;margin:0 auto;padding:0;list-style:none}
+.worries li{background:#fff;border:1px solid #E9DFE8;border-radius:999px;padding:14px 26px 14px 52px;position:relative;font-size:15px;line-height:1.8;box-shadow:0 6px 20px rgba(122,106,174,.08)}
+.worries li::before{content:"";position:absolute;left:24px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff,var(--mauve));box-shadow:0 0 10px var(--mauve)}
+.after{text-align:center;margin-top:48px;font-size:clamp(16px,3.8vw,19px);line-height:2.2}
+.after em{font-style:normal;background:linear-gradient(transparent 62%,rgba(201,169,196,.5) 62%)}
 
-.prompt{background:var(--prompt-bg);color:var(--prompt-ink);border-radius:10px;padding:16px 18px;font-family:var(--code);font-size:14px;line-height:1.75;margin:22px 0 4px}
-.prompt .who{display:block;font-size:11px;color:var(--prompt-dim);letter-spacing:.1em;margin-bottom:6px}
-.caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-.18em;background:var(--prompt-ink);margin-left:2px;animation:blink 1.1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+/* ---- 3 choice ---- */
+.choice{background:radial-gradient(100% 70% at 50% 0%,#353570,var(--night) 60%,var(--night2));overflow:hidden}
+.choice .in{position:relative}
+.picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,28px);max-width:720px;margin:0 auto}
+.pick{appearance:none;border:0;padding:0;background:none;cursor:pointer;perspective:900px;aspect-ratio:3/5;animation:float 8s ease-in-out infinite}
+.pick:nth-child(2){animation-delay:-2.6s}.pick:nth-child(3){animation-delay:-5.2s}
+.face{position:relative;display:block;width:100%;height:100%;transition:transform 1s cubic-bezier(.3,.7,.2,1),box-shadow .5s;transform-style:preserve-3d;border-radius:12px}
+.pick:hover .face{box-shadow:0 0 36px rgba(230,205,160,.45)}
+.face b,.face s{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:grid;place-items:center;text-decoration:none;font-weight:400}
+.face b{border:1px solid rgba(230,205,160,.7);background:
+  radial-gradient(circle at 50% 42%,rgba(230,205,160,.28),transparent 42%),
+  linear-gradient(160deg,var(--lav),#3B3B7A 70%);box-shadow:inset 0 0 0 6px rgba(37,41,90,.35)}
+.face b span{font:300 clamp(30px,8vw,54px)/1 var(--latin);color:var(--gold)}
+.face b em{position:absolute;bottom:10%;font-style:normal;font-size:clamp(10px,2.6vw,13px);letter-spacing:.2em;color:var(--pearl);opacity:.85}
+.face s{transform:rotateY(180deg);background:linear-gradient(170deg,var(--pearl),#EDE1EC);color:var(--ink);border:1px solid var(--gold);font-size:clamp(28px,7vw,44px)}
+.pick.open .face{transform:rotateY(180deg)}
+.picks.done .pick:not(.open){opacity:.35;filter:saturate(.5);transition:opacity .8s}
+.msg{max-width:640px;margin:40px auto 0;text-align:center;min-height:2em}
+.msgbox{background:rgba(248,244,239,.07);border:1px solid rgba(230,205,160,.4);border-radius:20px;padding:clamp(24px,5vw,40px);backdrop-filter:blur(6px)}
+.msgbox h3{color:var(--gold);font-size:clamp(18px,4.4vw,22px);margin-bottom:14px;line-height:1.7}
+.msgbox p{font-size:15px;line-height:2.1}
+.msgbox .hint{margin-top:18px;font-size:13px;color:var(--mauve)}
+.again{margin-top:20px;background:none;border:1px solid var(--mauve);color:var(--pearl);border-radius:999px;padding:10px 26px;min-height:44px;cursor:pointer;font:inherit;font-size:14px}
+.prompt{text-align:center;font-size:14px;color:var(--mauve);margin-top:28px}
 
-.btn{display:flex;justify-content:center;align-items:center;gap:.5em;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:900;font-size:18px;padding:16px 20px;border-radius:8px;margin-top:26px;text-align:center}
-.btn small{font-weight:500;font-size:13px;opacity:.85}
+/* ---- method ---- */
+.method{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:760px){.method{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px}}
+.mcard{background:#fff;border-radius:24px;padding:clamp(28px,5vw,40px);border:1px solid #ECE3EB;box-shadow:0 14px 40px rgba(122,106,174,.1);text-align:center}
+.mcard svg{width:96px;height:96px;margin:0 auto 14px;display:block}
+.mcard h3{font-size:20px;line-height:1.6;margin-bottom:4px}
+.mcard .sub{font:italic 300 15px/1.4 var(--latin);color:var(--lav);margin-bottom:16px;letter-spacing:.1em}
+.mcard p{font-size:15px;text-align:left}
+.times{font:300 48px/1 var(--latin);color:var(--gold);display:grid;place-items:center}
+.two{display:flex;justify-content:center;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
+.two span{border:1px solid var(--mauve);border-radius:999px;padding:4px 16px;font-size:13px;color:var(--soft);background:#FBF7FA}
+.methodnote{text-align:center;margin-top:40px;font-size:15px;line-height:2.2}
 
-.checks{list-style:none;padding:0!important}
-.checks li{position:relative;padding:10px 0 10px 32px;border-bottom:1px solid var(--line)}
-.checks li::before{content:"";position:absolute;left:4px;top:17px;width:14px;height:14px;border:2px solid var(--muted);border-radius:3px}
-.reasons li{margin-bottom:.4em}
+/* ---- entries ---- */
+.entries{background:linear-gradient(180deg,var(--night2),var(--night) 40%,#2E2C66)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}
+.entry{display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:28px 24px 24px;text-decoration:none;
+  background:rgba(248,244,239,.06);border:1px solid rgba(201,169,196,.35);transition:translate .5s,box-shadow .5s,border-color .5s}
+.entry:hover{translate:0 -6px;border-color:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.25),0 0 30px rgba(230,205,160,.18)}
+.entry .tag{align-self:flex-start;font-size:12px;letter-spacing:.14em;border:1px solid var(--mauve);color:var(--mauve);border-radius:999px;padding:2px 12px}
+.entry h3{font-size:19px;line-height:1.6}
+.entry p{font-size:14px;line-height:1.95;opacity:.88;flex:1}
+.price{font-size:14px;color:var(--gold);line-height:1.8}
+.price b{font:400 26px/1 var(--latin);letter-spacing:.02em}
+.entry .go{margin-top:6px;text-align:center;border-radius:999px;padding:11px;font-size:14px;background:rgba(230,205,160,.12);border:1px solid rgba(230,205,160,.5)}
+.entry.main{background:linear-gradient(160deg,rgba(122,106,174,.45),rgba(37,41,90,.5));border-color:rgba(230,205,160,.6)}
 
-.tbl{overflow-x:auto;margin:0 0 1.2em}
-.tbl table{border-collapse:collapse;width:100%;font-size:15px}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-.tbl th{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.06em}
-.tbl td:first-child{font-weight:700;width:42%}
-.callout{background:var(--accent-soft);border-radius:8px;padding:14px 18px}
-.callout p:last-child{margin:0}
+/* ---- flow ---- */
+.steps{list-style:none;padding:0;margin:0 auto;max-width:720px;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding-bottom:34px;position:relative}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:27px;top:56px;bottom:0;width:1px;background:linear-gradient(var(--mauve),transparent)}
+.steps .n{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:300 24px/1 var(--latin);color:var(--lav);background:#fff;border:1px solid var(--mauve);box-shadow:0 0 18px rgba(201,169,196,.45)}
+.steps h3{font-size:18px;line-height:1.6;margin:10px 0 6px}
+.steps p{font-size:15px}
+.receive{max-width:720px;margin:24px auto 0;background:#fff;border-radius:24px;padding:clamp(24px,5vw,36px);border:1px solid #ECE3EB}
+.receive h3{font-size:18px;margin-bottom:10px;color:var(--lav)}
+.receive p{font-size:15px}
 
-.steps{list-style:none;padding:0!important;margin:0!important;position:relative}
-.steps>li{position:relative;padding:0 0 28px 64px}
-.steps>li::before{content:"";position:absolute;left:23px;top:40px;bottom:0;border-left:2px solid var(--line)}
-.steps>li:last-child::before{display:none}
-.steps .num{position:absolute;left:0;top:0;width:48px;height:48px;border-radius:50%;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-family:var(--code);font-size:11px;line-height:1.1;text-align:center;background:var(--paper)}
-.steps .num b{display:block;font-size:17px;font-family:var(--display)}
-.steps h3{padding-top:10px;margin-bottom:8px}
-.steps ul{font-size:15px;color:var(--ink)}
+/* ---- values ---- */
+.values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px}
+.val{text-align:center;padding:30px 22px;border-radius:200px 200px 24px 24px;background:linear-gradient(180deg,rgba(122,106,174,.35),rgba(37,41,90,.2));border:1px solid rgba(201,169,196,.35)}
+.val .ic{font:300 34px/1 var(--latin);color:var(--gold);margin:14px 0 12px;text-shadow:0 0 18px rgba(230,205,160,.6)}
+.val h3{font-size:18px;line-height:1.6;margin-bottom:10px}
+.val p{font-size:14px;line-height:2;text-align:left;opacity:.9}
+.sign{text-align:center;margin-top:48px;font-size:15px;line-height:2.3}
+.sign i{display:block;font:italic 300 22px/1 var(--latin);color:var(--gold);margin-top:16px;letter-spacing:.24em}
 
-.bonus{display:grid;gap:14px}
-.bonus>div{border:1px solid var(--line);border-radius:8px;padding:18px 20px}
-.bonus h3{margin-bottom:6px}
-.bonus h3 .tag{display:block;font-size:12px;color:var(--accent);font-family:var(--body);font-weight:700;letter-spacing:.08em}
-.bonus p{margin:0;font-size:15px}
+/* ---- faq ---- */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid #ECE3EB;border-radius:18px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 56px;position:relative;font-size:15.5px;line-height:1.8;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";position:absolute;left:22px;top:15px;font:400 22px/1.4 var(--latin);color:var(--lav)}
+.faq summary::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;border-right:1px solid var(--lav);border-bottom:1px solid var(--lav);translate:0 -70%;rotate:45deg;transition:rotate .4s}
+.faq details[open] summary::after{rotate:225deg;translate:0 -20%}
+.faq .a{padding:0 26px 22px 56px;font-size:14.5px;line-height:2.05;color:var(--soft);position:relative}
+.faq .a::before{content:"A";position:absolute;left:22px;top:-2px;font:400 22px/1.4 var(--latin);color:var(--mauve)}
 
-.voices{display:grid;gap:14px}
-.voice{border:1px dashed var(--line);border-radius:8px;padding:18px 20px;font-size:15px}
-.voice p{margin:0 0 .4em}
-.voice blockquote{margin:.6em 0;padding-left:14px;border-left:3px solid var(--line)}
-.note-s{font-size:13px;color:var(--muted)}
+/* ---- final ---- */
+.final{background:radial-gradient(90% 70% at 50% 100%,#4A3F86 0%,var(--night) 55%,var(--night2));text-align:center;overflow:hidden}
+.final .in{position:relative}
+.final h2{font-size:clamp(24px,5.6vw,38px);line-height:1.7;letter-spacing:.1em;text-shadow:0 0 24px rgba(230,205,160,.35)}
+.final p{margin-top:20px;font-size:15px;line-height:2.2;opacity:.9}
+.btns{display:grid;gap:14px;max-width:420px;margin:40px auto 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border-radius:999px;text-decoration:none;font-size:15px;letter-spacing:.08em;transition:translate .4s,box-shadow .4s}
+.btn:hover{translate:0 -3px}
+.btn.line{background:linear-gradient(135deg,#F3E2BF,var(--gold));color:var(--night);box-shadow:0 8px 30px rgba(230,205,160,.35)}
+.btn.coco{background:linear-gradient(135deg,#9585C6,var(--lav));color:var(--pearl);box-shadow:0 8px 30px rgba(122,106,174,.4)}
+.btn small{font-size:12px;opacity:.8}
+footer{background:var(--night2);text-align:center;padding:40px 20px 28px;font-size:12px;line-height:2;color:var(--mauve)}
+footer .logo2{font:300 22px/1 var(--latin);letter-spacing:.3em;color:var(--gold);margin-bottom:14px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-bottom:14px}
+footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;padding:6px 0}
 
-.price{border:2px solid var(--ink);border-radius:10px;padding:26px 22px;text-align:center;margin-bottom:22px}
-.price .amt{font-family:var(--display);font-weight:900;font-size:clamp(34px,8vw,46px);line-height:1.2;margin:0 0 .2em;font-variant-numeric:tabular-nums}
-.price .amt small{font-size:15px;font-weight:700}
-.price p:last-child{margin:0;font-size:15px}
-.limited{border-left:4px solid var(--accent);padding:4px 0 4px 16px;margin-top:22px}
-.limited .note-s{margin-top:.4em}
+/* ---- fixed bar ---- */
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(27,30,69,.82);backdrop-filter:blur(12px);border-top:1px solid rgba(230,205,160,.25);
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;transition:translate .6s ease}
+.fix.hide{translate:0 110%}
+.fix .btn{min-height:54px;font-size:14px;flex-direction:column;gap:0;line-height:1.4}
+@media(min-width:760px){.fix{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center}}
 
-.faq h3{display:flex;gap:10px;margin-top:22px;margin-bottom:6px}
-.faq h3::before{content:"Q";color:var(--accent);font-family:var(--code)}
-.faq .a{padding-left:24px;font-size:15px}
-
-.closing p{font-size:16.5px}
-.closing .big{font-family:var(--display);font-weight:700;font-size:19px}
-.fine{font-size:12px;color:var(--muted);padding-top:24px!important;padding-bottom:28px!important}
-.fine p{margin:0 0 .3em}
-
-/* ---- note view ---- */
-.note-layout{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
-@media (max-width:860px){.note-layout{grid-template-columns:1fr}.side{order:-1}}
-.side{position:sticky;top:80px;display:grid;gap:14px}
-@media (max-width:860px){.side{position:static}}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px;font-size:14px;line-height:1.75}
-.panel h2{font-family:var(--display);font-size:16px;margin:0 0 10px}
-.panel ol,.panel ul{margin:0;padding-left:1.2em}
-.panel li{margin-bottom:.45em}
-.copybtn{width:100%;border:0;border-radius:8px;padding:13px;font-weight:700;cursor:pointer;background:var(--accent);color:var(--accent-ink);font-size:15px}
-.copybtn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:8px;font-weight:500;font-size:14px}
-.toast{margin-top:10px;font-size:13px;color:var(--muted);min-height:1.2em}
-.article{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:40px clamp(20px,5vw,56px);font-size:16px;line-height:2}
-.article .title{font-size:12px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:24px}
-.article h2{font-size:22px;font-weight:700;margin:1.8em 0 .6em;line-height:1.5;font-family:var(--body)}
-.article h3{font-size:18px;font-weight:700;margin:1.5em 0 .4em;line-height:1.5;font-family:var(--body)}
-.article p{margin:0 0 1em}
-.article blockquote{margin:0 0 1em;padding:6px 0 6px 16px;border-left:3px solid var(--line);color:var(--muted)}
-.article hr{border:0;border-top:1px solid var(--line);margin:2em 0}
-.article ul,.article ol{padding-left:1.4em;margin:0 0 1em}
-.article>:first-child{margin-top:0}
-
-/* ---- LINE view ---- */
-.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;margin-bottom:6px}
-.days button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px;cursor:pointer;text-align:left;line-height:1.35}
-.days button b{display:block;font-family:var(--display);font-size:14px}
-.days button span{font-size:11px;color:var(--muted)}
-.days button[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.days button[aria-selected="true"] b{color:var(--accent)}
-.chat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,4vw,28px) 20px;max-width:640px}
-.chat-head{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px;font-size:13px;color:var(--muted);line-height:1.6}
-.chat-head strong{display:block;font-family:var(--display);font-size:18px;color:var(--ink)}
-.bubbles{display:grid;gap:14px;margin-bottom:6px}
-.bubble{position:relative;background:var(--ground);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:14px 16px 34px;white-space:pre-wrap;font-size:15px;line-height:1.75;max-width:92%;overflow-wrap:anywhere}
-.bubble.code{font-family:var(--code);font-size:14px;background:var(--prompt-bg);color:var(--prompt-ink);border-color:var(--prompt-bg)}
-.bubble .meta{position:absolute;right:10px;bottom:6px;display:flex;gap:10px;align-items:center;font-size:11px;color:var(--muted);white-space:normal}
-.bubble.code .meta{color:var(--prompt-dim)}
-.bubble .meta.over{color:#C0392B;font-weight:700}
-.bubble .meta button{border:1px solid currentColor;background:transparent;border-radius:999px;padding:1px 10px;font-size:11px;cursor:pointer;color:inherit}
-.bubble .who{display:block;font-size:11px;color:var(--muted);margin-bottom:4px;white-space:normal}
+@media(max-width:520px){
+  .worries li{border-radius:22px;padding:14px 20px 14px 46px}
+  .worries li::before{left:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;translate:none;filter:none}
+}
 </style>
+</head>
+<body>
 
-<div class="bar"><div class="bar-in">
-  <div class="tabs" role="tablist">
-    <button role="tab" id="tab-lp" aria-selected="true" aria-controls="view-lp">デザインプレビュー</button>
-    <button role="tab" id="tab-note" aria-selected="false" aria-controls="view-note">note貼り付け用</button>
-    <button role="tab" id="tab-line" aria-selected="false" aria-controls="view-line">LINE配信用</button>
+<!-- 1. HERO -->
+<header class="hero" id="top">
+  <div class="sky"><canvas data-stars="160"></canvas></div>
+  <div class="hcards" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="logo">towaco</div>
+  <div class="in">
+    <div class="moon" aria-hidden="true">
+      <!-- 写真やイラストに差し替える場合は、この svg を <img src="moon.png" alt=""> にしても同じように光り・漂います -->
+      <svg viewBox="0 0 200 200">
+        <defs>
+          <radialGradient id="mg" cx="40%" cy="38%" r="70%">
+            <stop offset="0" stop-color="#FFFDF8"/><stop offset=".55" stop-color="#F3E4C6"/><stop offset="1" stop-color="#C9A9C4"/>
+          </radialGradient>
+          <mask id="cres"><rect width="200" height="200" fill="#fff"/><circle cx="132" cy="82" r="78" fill="#000"/></mask>
+        </defs>
+        <circle cx="100" cy="100" r="80" fill="url(#mg)" mask="url(#cres)"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="#F8F4EF" stroke-opacity=".12"/>
+        <g fill="#E6CDA0">
+          <path d="M150 140l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".9"/>
+          <path d="M168 104l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" opacity=".7"/>
+        </g>
+      </svg>
+    </div>
+    <h1 class="rv"><span>恋のモヤモヤに、</span><span>月あかりを。</span></h1>
+    <p class="lead rv">あの人の気持ちが分からなくて、<br>眠れない夜があってもいいんです。<br>数秘術とタロットで、あなたの心に<br>やわらかな光をそっと灯します。</p>
+    <a class="scrollhint" href="#worry">scroll</a>
   </div>
-  <label class="opt" for="sel-head">見出し
-    <select id="sel-head"><option value="A">案A 手軽さ</option><option value="B">案B 忙しい人へ</option><option value="C">案C 仕組みづくり</option></select>
-  </label>
-  <label class="opt" for="sel-lim">限定性
-    <select id="sel-lim"><option value="A">A サポート枠</option><option value="B">B 価格改定</option><option value="C">C 特典期限</option><option value="none">記載しない</option></select>
-  </label>
-</div></div>
-
-<main class="wrap">
-<div id="view-lp" role="tabpanel" aria-labelledby="tab-lp">
-<article class="lp" id="lp">
-
-<header class="hero">
-  <p class="eyebrow" data-skip>AI × note 副業講座</p>
-  <p class="lead" id="h-lead"></p>
-  <h1 id="h-main"></h1>
-  <p class="sub" id="h-sub"></p>
-  <ul class="chips">
-    <li>無料のAIツールだけでOK</li>
-    <li>最短当日〜1週間で1つ完成</li>
-    <li>30日間の個別チャットサポート</li>
-  </ul>
-  <div class="prompt" data-skip><span class="who">あなた → AI</span>副業・AI活用に興味がある初心者が抱えている悩みを20個、具体的にリストアップして<span class="caret"></span></div>
-  <p class="product">『たった5つのプロンプトで“売れるnote”が作れる講座〜知識ゼロ・文章力ゼロから月5万円の副収入を目指す最短ルート〜』</p>
 </header>
 
-<section>
-  <h2>こんなところで、止まっていませんか？</h2>
-  <p>毎日の仕事や家事、本当にお疲れさまです。<br>「副業を始めたい」と思いながら、こんなところで止まっていませんか？</p>
-  <ul class="checks">
-    <li>副業を始めたいけれど、<strong>まとまった時間が取れない</strong></li>
-    <li>ブログを書いてみたけれど、<strong>1記事に3時間もかかって挫折した</strong></li>
-    <li>AIが便利なのは聞くけれど、<strong>難しそうで自分に使いこなせるか不安</strong></li>
-    <li>そもそも<strong>自分に売れる知識や経験なんてない</strong>と思ってしまう</li>
-    <li>頑張って作っても、<strong>どうやって売ればいいのか分からない</strong></li>
-  </ul>
-  <p>実は、これはあなたの能力や根気のせいではありません。<br>多くの人がつまずくのは、次の2つを<strong>全部自分の頭だけでやろうとしている</strong>からです。</p>
-  <ol class="reasons">
-    <li><strong>ゼロからネタや文章をひねり出す</strong></li>
-    <li><strong>作ったあとの売り方を知らない</strong></li>
-  </ol>
-  <p>時間がない人ほど、この2つに体力を持っていかれて、最初の1つを完成させる前に力尽きてしまいます。</p>
-  <p>この講座は、その<mark><strong>「考える部分」をAIにまかせて、「売る流れ」を型として手に入れる</strong></mark>ためのものです。</p>
-</section>
-
-<section>
-  <h2>この講座で得られるもの</h2>
-  <div class="tbl"><table>
-    <thead><tr><th>提供内容</th><th>あなたにとってのメリット</th></tr></thead>
-    <tbody>
-      <tr><td>ジャンル発掘プロンプト</td><td>「何を書けばいいか」で悩む時間がなくなります</td></tr>
-      <tr><td>商材作成プロンプト（目次・本文・タイトル）</td><td>白紙から書き始めずに、AIの下書きを整える作業から始められます</td></tr>
-      <tr><td>売れるnoteの構成テンプレート</td><td>文章が苦手でも、読まれやすい流れに沿って書けます</td></tr>
-      <tr><td>X投稿の型とネタ出しの方法</td><td>毎日の発信で「今日は何を投稿しよう」と迷わずに済みます</td></tr>
-      <tr><td>公式LINE 5日間ステップの台本</td><td>一度設定すれば、あなたが対応できない時間も自動で案内が届きます</td></tr>
-      <tr><td>使い回し・改善のノウハウ</td><td>2個目・3個目の商品を、1個目よりずっと短い時間で作れるようになります</td></tr>
-      <tr><td>30日間の個別チャットサポート</td><td>「これで合ってる？」をその場で確認でき、一人で行き詰まりません</td></tr>
-    </tbody>
-  </table></div>
-  <div class="callout">
-    <p><strong>用意するのは、ChatGPTなどの無料のAIツールだけです。</strong><br>有料ツールの契約や、専門的なスキルは必要ありません。</p>
+<main>
+<!-- 2. WORRY -->
+<section class="light" id="worry">
+  <div class="in">
+    <div class="ttl rv"><small>Your heart</small><h2>こんなお悩み、<br>ありませんか？</h2></div>
+    <ul class="worries">
+      <li class="rv">返信が遅いと、嫌われたのかなと考えてしまう</li>
+      <li class="rv">いい感じだったのに、急に距離ができた気がする</li>
+      <li class="rv">この関係がこの先どうなるのか、ずっと答えが出ない</li>
+      <li class="rv">相手の本音が知りたい。でも聞く勇気が出ない</li>
+      <li class="rv">友だちに話すほどではないけれど、一人で抱えるのは少し苦しい</li>
+      <li class="rv">恋をすると、自分らしくいられなくなってしまう</li>
+    </ul>
+    <p class="after rv">どれか一つでも当てはまったなら、<br>それは<em>あなたが、誰かを大切に想っている証</em>です。<br>そのモヤモヤを、一緒にほどいていきませんか。</p>
   </div>
 </section>
 
-<section>
-  <h2>カリキュラム</h2>
-  <ol class="steps">
-    <li><span class="num" data-skip>Step<b>0</b></span>
-      <h3>Step 0｜オリエンテーション：全体の設計図を共有します</h3>
-      <ul><li>この講座のゴールと全体の流れ</li><li>Step1〜5の完成までのロードマップ（迷子にならないための地図）</li><li>用意するもの：無料のAIツールだけでOK</li></ul></li>
-    <li><span class="num" data-skip>Step<b>1</b></span>
-      <h3>Step 1｜「売れるジャンル」をAIで見つける</h3>
-      <ul><li>質問文をコピペするだけで「今求められている悩み・ジャンル」を洗い出します</li><li>例：「副業・AI活用に興味がある初心者が抱えている悩みを20個、具体的にリストアップして」</li><li>出てきた案から自分に合うものを選ぶための<strong>簡単チェックリスト付き</strong></li></ul></li>
-    <li><span class="num" data-skip>Step<b>2</b></span>
-      <h3>Step 2｜AIに“投げるだけ”で商品の中身をつくる</h3>
-      <ul><li>目次（骨組み）を自動で作るプロンプト</li><li>各章の本文を書かせるプロンプト（<strong>8〜9割できた状態の下書き</strong>から始められます）</li><li>「もっと分かりやすく」「初心者向けに」など、短い追加指示で質を上げるコツ</li><li>表紙・タイトル・キャッチコピーもAIで複数案出す方法</li></ul></li>
-    <li><span class="num" data-skip>Step<b>3</b></span>
-      <h3>Step 3｜「売れるnote」に整える構成術</h3>
-      <ul><li>購入につながりやすい黄金構成（悩み提起 → 共感 → 解決策 → 実績・根拠 → オファー）</li><li>見出し・導入文・購入ボタン前の一文まで、当てはめるだけのテンプレート</li><li>330円のお試しnoteと高単価商品、それぞれの構成の違いと作り方</li></ul></li>
-    <li><span class="num" data-skip>Step<b>4</b></span>
-      <h3>Step 4｜集客から販売までの自動導線をつくる</h3>
-      <ul><li>Xで知ってもらうための投稿の型と、投稿ネタをAIに考えてもらう方法</li><li>無料note → 330円note → 公式LINEへの誘導文テンプレート</li><li>公式LINE「5日間ステップ配信」の台本ひな形（何を・どの順番で・どんな文章で送るか）</li><li>高単価商品へ、押し売りにならない自然なご案内の仕方</li></ul></li>
-    <li><span class="num" data-skip>Step<b>5</b></span>
-      <h3>Step 5｜収益を仕組み化・継続化する</h3>
-      <ul><li>一度作った流れを使い回して、2個目・3個目の商品を短時間で作る方法</li><li>閲覧数・購入率の見方と、売れないときの改善チェックリスト</li><li>挫折しないための「今日やることリスト」（タスクを小さく分けて進めます）</li></ul></li>
-  </ol>
-</section>
-
-<section>
-  <h2>受講特典（5つ）</h2>
-  <div class="bonus">
-    <div><h3><span class="tag">特典①</span>コピペで完成する「商材自動生成プロンプト集」50選</h3>
-      <p>ジャンル発掘・目次作成・本文執筆・タイトル決めまで、商品づくりの全工程で使えるプロンプトをテーマ別に整理しました。空欄に自分の情報を入れるだけで、AIがすぐに文章にしてくれます。</p></div>
-    <div><h3><span class="tag">特典②</span>「売れるnote構成」穴埋めテンプレート（Word／Canva形式）</h3>
-      <p>無料note・330円note・高単価商品、それぞれの見出し構成をそのまま使えるテンプレートです。文字を打ち替えるだけで、購入につながりやすい記事の形が整います。</p></div>
-    <div><h3><span class="tag">特典③</span>告知用Xポスト「型紙」100選</h3>
-      <p>認知を広げる投稿・noteへの誘導・LINE登録への誘導など、目的別に分けた投稿のひな形集です。曜日ごとに当てはめれば、<strong>約1ヶ月分の投稿ネタ</strong>に困らなくなります。</p></div>
-    <div><h3><span class="tag">特典④</span>公式LINE 5日間ステップ「台本テンプレート」</h3>
-      <p>何日目に・どんな内容を・どんな文面で送るかを設計済みの配信シナリオです。文言を差し替えるだけで、ご自身の公式LINEにそのまま設定できます。</p></div>
-    <div><h3><span class="tag">特典⑤</span>30日間の個別チャットサポート＋進捗確認シート</h3>
-      <p>「これで合っていますか？」をいつでも質問できる伴走サポートです。いちばん挫折しやすい<strong>「最初の1つを完成させる」</strong>までを、一緒に進めていきます。</p></div>
-  </div>
-</section>
-
-<section>
-  <h2>受講された方の声</h2>
-  <div class="voices">
-    <div class="voice">
-      <p><strong><span class="ph">〔お名前（ニックネーム可）〕</span>さん／<span class="ph">〔〇〇代・ご職業〕</span></strong></p>
-      <p>受講前：<span class="ph">〔例：ブログを始めたが続かなかった〕</span></p>
-      <blockquote><span class="ph">〔ご感想本文をここに入れる〕</span></blockquote>
-      <p>受講後：<span class="ph">〔例：初めての330円noteを公開できた〕</span></p>
+<!-- 3. CHOICE -->
+<section class="choice" id="try">
+  <div class="sky"><canvas data-stars="90"></canvas></div>
+  <div class="in">
+    <div class="ttl rv"><small>Moon message</small><h2>今のあなたへの<br>メッセージを受け取る</h2><p>深呼吸をひとつ。<br>直感で、気になる一枚を選んでみてください。</p></div>
+    <div class="picks rv" id="picks">
+      <button class="pick" data-k="0" aria-label="カードAを選ぶ"><span class="face"><b><span>A</span><em>月</em></b><s>☾</s></span></button>
+      <button class="pick" data-k="1" aria-label="カードBを選ぶ"><span class="face"><b><span>B</span><em>星</em></b><s>✦</s></span></button>
+      <button class="pick" data-k="2" aria-label="カードCを選ぶ"><span class="face"><b><span>C</span><em>光</em></b><s>✧</s></span></button>
     </div>
-    <div class="voice">
-      <p><strong><span class="ph">〔お名前（ニックネーム可）〕</span>さん／<span class="ph">〔〇〇代・ご職業〕</span></strong></p>
-      <p>受講前：<span class="ph">〔受講前の状況〕</span></p>
-      <blockquote><span class="ph">〔ご感想本文をここに入れる〕</span></blockquote>
-      <p>受講後：<span class="ph">〔受講後の変化〕</span></p>
-    </div>
-    <div class="voice">
-      <p><strong><span class="ph">〔お名前（ニックネーム可）〕</span>さん／<span class="ph">〔〇〇代・ご職業〕</span></strong></p>
-      <p>受講前：<span class="ph">〔受講前の状況〕</span></p>
-      <blockquote><span class="ph">〔ご感想本文をここに入れる〕</span></blockquote>
-      <p>受講後：<span class="ph">〔受講後の変化〕</span></p>
-    </div>
+    <div class="msg" id="msg" aria-live="polite"><p class="prompt">カードをタップすると、そっと開きます</p></div>
   </div>
-  <p class="note-s" style="margin-top:12px">※ご感想は個人の体験であり、同じ成果を保証するものではありません。</p>
 </section>
 
-<section>
-  <h2>受講料</h2>
-  <div class="price">
-    <p class="amt">29,800円<small>（税込）</small></p>
-    <p>講座本編（Step0〜5）＋ 特典①〜⑤ すべて込み</p>
-  </div>
-  <p>たとえば、はじめて作った330円のnoteが月に数十本売れるようになったり、そこから高単価商品のご購入が1件あったりすれば、受講料を回収できる計算になります。</p>
-  <p>ただし、<strong>売上は取り組む量やジャンル、発信の続け方によって大きく変わります。</strong>「必ず稼げる」とはお約束できません。そのぶん、最初の1つを完成させて公開するところまでは、サポートでしっかり伴走します。</p>
-  <div class="limited" id="limited"></div>
-</section>
-
-<section class="faq">
-  <h2>よくあるご質問</h2>
-  <h3>パソコンやAIに詳しくなくても大丈夫ですか？</h3>
-  <p class="a">はい、大丈夫です。講座のプロンプトはコピペで使える形にしてあり、AIツールの登録方法からご説明しています。分からない点は、30日間の個別チャットサポートでいつでもご質問いただけます。</p>
-  <h3>1日どれくらいの時間が必要ですか？</h3>
-  <p class="a">目安は1日30分〜1時間ほどです。Step5の「今日やることリスト」でタスクを細かく分けているので、スキマ時間に少しずつ進められます。早い方は当日〜1週間ほどで最初の商品が完成しますが、ご自身のペースで進めていただいて問題ありません。</p>
-  <h3>有料のAIツールは必要ですか？</h3>
-  <p class="a">必要ありません。ChatGPTなどの無料版で進められるように作っています。有料版を使うと作業が少し速くなることはありますが、必須ではありません。</p>
-  <h3>本当に稼げるようになりますか？</h3>
-  <p class="a">正直にお伝えすると、収益はジャンルや発信量、続けた期間によって変わるため、金額のお約束はできません。この講座でお約束できるのは、「売るための商品と導線を、迷わずに形にできる状態」になることです。そこから先は、Step5の改善チェックリストとサポートで、一緒に数字を見ながら調整していきます。</p>
-  <h3>自分に売れる知識や実績がなくても大丈夫ですか？</h3>
-  <p class="a">はい。Step1で「今求められている悩み」をAIと一緒に洗い出し、そのなかからご自身の経験や関心に合うものを選んでいきます。専門家でなくても、「少し先を歩いている人」として役に立てるテーマは意外と多いものです。（※ご自身が経験していないことを、経験したように書くことはおすすめしていません。）</p>
-</section>
-
-<section class="closing">
-  <h2>最後に</h2>
-  <p>ここまで読んでくださって、ありがとうございます。</p>
-  <p>「やってみたい気持ちはあるけれど、自分にできるか不安」<br>そう感じていらっしゃるなら、それはとても自然なことです。</p>
-  <p>でも、この講座では<strong>白紙から考え始める必要はありません。</strong><br>AIが下書きを出し、テンプレートが形を整え、サポートが迷ったときに声をかけます。<br>あなたにお願いしたいのは、<mark><strong>毎日少しずつ手を動かすことだけ</strong></mark>です。</p>
-  <p class="big">1ヶ月後、<br>「副業を始めたいな」と思い続けている自分と、<br>「自分の商品が1つ、世の中に出ている」自分。</p>
-  <p>どちらでいたいかを、ぜひ一度考えてみてください。</p>
-  <p>最初の1つが形になるまで、責任をもって伴走します。<br>お会いできるのを楽しみにしています。</p>
-  <p data-note-only hidden><strong>▼ 講座のお申し込みはこちら（29,800円・特典5つ付き）▼</strong></p>
-  <a class="btn" href="#" data-skip onclick="return false">講座に申し込む <small>29,800円・特典5つ付き</small></a>
-</section>
-
-<footer class="fine">
-  <p>※本講座は収益を保証するものではありません。成果には個人差があります。</p>
-  <p>※特定商取引法に基づく表記：<span class="ph">〔販売者名・連絡先・返金ポリシー等へのリンク〕</span></p>
-</footer>
-
-</article>
-</div>
-
-<div id="view-note" role="tabpanel" aria-labelledby="tab-note" hidden>
-  <div class="note-layout">
-    <div class="article" id="note-article"></div>
-    <aside class="side">
-      <div class="panel">
-        <button class="copybtn" id="copy-rich">書式付きでコピー</button>
-        <button class="copybtn ghost" id="copy-plain">テキストのみコピー</button>
-        <p class="toast" id="toast" role="status"></p>
+<!-- 4. METHOD -->
+<section class="light mist" id="method">
+  <div class="in">
+    <div class="ttl rv"><small>Reading</small><h2>towacoの鑑定について</h2><p>生まれ持った「あなたらしさ」と、<br>今この瞬間の「心の流れ」。二つの光を重ねて読み解きます。</p></div>
+    <div class="method">
+      <div class="mcard rv">
+        <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#C9A9C4"/><circle cx="48" cy="48" r="30" fill="none" stroke="#E6CDA0" stroke-dasharray="2 5"/><text x="48" y="60" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="36" fill="#7A6AAE">7</text></svg>
+        <h3>数秘術（ライフパス）</h3>
+        <p class="sub">Life path number</p>
+        <p>生年月日から導く「ライフパス数」で、あなたの本質や恋愛での心の動き方を読み解きます。なぜ同じところで悩んでしまうのか、どんな愛し方が心地よいのか。自分を知ることが、恋をラクにする最初の一歩になります。</p>
       </div>
-      <div class="panel">
-        <h2>noteへの貼り付け手順</h2>
-        <ol>
-          <li>noteで「テキスト」を新規作成し、タイトル欄に講座名を入力します。</li>
-          <li>「書式付きでコピー」を押して、本文欄に貼り付けます。大見出し・小見出し・太字・箇条書き・引用はそのまま残ります。</li>
-          <li><span class="ph">〔 〕</span>の部分を実際の内容に置き換えます（お客様の声・限定条件・特商法表記）。</li>
-          <li>有料記事として販売する場合は、価格を29,800円に設定し、「ここから有料」の境界線を「▼ 講座のお申し込みはこちら ▼」の直後に置きます。</li>
-        </ol>
-      </div>
-      <div class="panel">
-        <h2>note用に変えている点</h2>
-        <ul>
-          <li>noteは表に対応していないため、「得られるもの」の表は箇条書きにしています。</li>
-          <li>申込ボタンは、noteの購入ボタンへ案内する一文に置き換えています。</li>
-          <li>上部の「見出し」「限定性」の選択内容が反映されます。</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h2>公開前のチェック</h2>
-        <ul>
-          <li>限定性は、実際の運用と同じ内容だけにする（事実と違う「残りわずか」は有利誤認のおそれがあります）</li>
-          <li>お客様の声は実際のものだけを、許可を得て掲載する</li>
-          <li>実績の数字は、根拠を示せるものだけにする</li>
-          <li>特定商取引法に基づく表記を用意する</li>
-        </ul>
-      </div>
-    </aside>
-  </div>
-</div>
-
-<div id="view-line" role="tabpanel" aria-labelledby="tab-line" hidden>
-  <div class="note-layout">
-    <div>
-      <div class="days" id="days" role="tablist" aria-label="配信日"></div>
-      <div class="chat">
-        <div class="chat-head" id="chat-head"></div>
-        <div class="bubbles" id="bubbles"></div>
-        <button class="copybtn ghost" id="copy-day">この日の吹き出しをまとめてコピー</button>
-        <p class="toast" id="toast-line" role="status"></p>
+      <div class="times rv" aria-hidden="true">×</div>
+      <div class="mcard rv">
+        <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="18" y="18" width="34" height="56" rx="5" fill="#7A6AAE" transform="rotate(-8 35 46)"/><rect x="44" y="20" width="34" height="56" rx="5" fill="#25295A" stroke="#E6CDA0" transform="rotate(8 61 48)"/><text x="62" y="54" text-anchor="middle" font-size="16" fill="#E6CDA0" transform="rotate(8 61 48)">☾</text></svg>
+        <h3>タロット2枚（ツーオラクル）</h3>
+        <p class="sub">Two oracle</p>
+        <p>2枚のカードで、今の状況と、これからのヒントをやさしく照らします。白黒をはっきりさせるのではなく、あなたが自分で選んでいけるように、心の整理をお手伝いする読み方です。</p>
+        <div class="two"><span>1枚目　いまの心模様</span><span>2枚目　これからのヒント</span></div>
       </div>
     </div>
-    <aside class="side">
-      <div class="panel">
-        <h2>配信の設定メモ</h2>
-        <ol>
-          <li>公式LINEの管理画面で「ステップ配信」を作り、起点を「友だち追加」にします。</li>
-          <li>左の日程どおりに、1日ずつメッセージを登録します。吹き出しは1つずつ「コピー」で貼り付けられます。</li>
-          <li>3日目の「やってみた」には、キーワード応答を設定して「自動応答」の文面を返します。</li>
-          <li>締切前日のリマインドは、上部の「限定性」で「記載しない」以外を選んだときだけ表示されます。</li>
-        </ol>
-      </div>
-      <div class="panel">
-        <h2>書き方のルール</h2>
-        <ul>
-          <li>1吹き出しの文字数は右下に表示しています。長くなったら吹き出しを分けてください。</li>
-          <li>1日の吹き出しは3つ以内にしています。</li>
-          <li><span class="ph">〔 〕</span>は、ご自身の名前・URL・配信時刻・実例に置き換えてください。</li>
-          <li>残り枠や締切は、実際の状況と同じ内容だけを送ってください。</li>
-        </ul>
-      </div>
-    </aside>
+    <p class="methodnote rv">「あの人はどう思っている？」の答えを探しながら、<br>最後には「わたしはどうしたい？」に、そっと戻ってこられるように。</p>
   </div>
-</div>
+</section>
+
+<!-- 5. ENTRIES -->
+<section class="entries" id="entries">
+  <div class="sky"><canvas data-stars="80"></canvas></div>
+  <div class="in" style="position:relative">
+    <div class="ttl rv"><small>Four doors</small><h2>月あかりへの、4つの入口</h2><p>今のあなたに合うところから、気軽にどうぞ。</p></div>
+    <div class="grid4">
+      <a class="entry rv" href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">
+        <span class="tag">まずはここから</span>
+        <h3>公式LINE</h3>
+        <p>毎月届く、無料の3択タロット。月に一度、自分の心を見つめる小さな時間をお届けします。</p>
+        <span class="price"><b>無料</b>　今月の3択タロット</span>
+        <span class="go">LINEで受け取る</span>
+      </a>
+      <a class="entry main rv" href="https://coconala.com/services/4562396" target="_blank" rel="noopener">
+        <span class="tag">個別鑑定</span>
+        <h3>ココナラ個別鑑定</h3>
+        <p>あなたのお悩みに合わせて、数秘術×タロット2枚で丁寧に読み解きます。2日以内にお届けします。</p>
+        <span class="price"><b>500</b>円〜<br>オプション　+1,000円／+2,500円</span>
+        <span class="go">鑑定の詳細を見る</span>
+      </a>
+      <a class="entry rv" href="https://note.com/towa_con/membership" target="_blank" rel="noopener">
+        <span class="tag">ゆっくり続けたい方へ</span>
+        <h3>note メンバーシップ<br>「月あかりのタロット室」</h3>
+        <p>月の流れに合わせたメッセージを、じっくり読める場所。自分のペースで心を整えたい方に。</p>
+        <span class="price"><b>490</b>円／月　初月無料</span>
+        <span class="go">タロット室をのぞく</span>
+      </a>
+      <a class="entry rv" href="https://note.com/towa_con" target="_blank" rel="noopener">
+        <span class="tag">読みもの</span>
+        <h3>note 無料記事</h3>
+        <p>恋のモヤモヤとの付き合い方や、カードのメッセージを綴っています。眠る前のひとときにどうぞ。</p>
+        <span class="price"><b>無料</b>　いつでも読めます</span>
+        <span class="go">記事を読む</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FLOW -->
+<section class="light" id="flow">
+  <div class="in">
+    <div class="ttl rv"><small>How to receive</small><h2>鑑定の受け取り方</h2><p>ココナラ個別鑑定の流れです。</p></div>
+    <ol class="steps">
+      <li class="rv"><span class="n">1</span><div><h3>ココナラでご購入</h3><p>サービスページから、基本鑑定と必要なオプションを選んでお申し込みください。</p></div></li>
+      <li class="rv"><span class="n">2</span><div><h3>生年月日とお悩みを送る</h3><p>あなたの生年月日と、今気になっていることを教えてください。うまく言葉にできなくても大丈夫です。</p></div></li>
+      <li class="rv"><span class="n">3</span><div><h3>心をこめて鑑定</h3><p>ライフパス数を読み解き、2枚のカードを引いて、あなたのためだけのメッセージを綴ります。</p></div></li>
+      <li class="rv"><span class="n">4</span><div><h3>2日以内にお届け</h3><p>ココナラのトークルームでお届けします。好きな時間に、何度でも読み返してください。</p></div></li>
+    </ol>
+    <div class="receive rv">
+      <h3>メッセージを受け取るときに</h3>
+      <p>カードが映すのは「決まった未来」ではなく、今の心の流れです。ぴんとくる言葉だけを大切に、合わないと感じたところは手放してかまいません。読み終えたとき、少し呼吸がしやすくなっていたら、それがいちばんの受け取り方です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. VALUES -->
+<section class="choice" id="values">
+  <div class="sky"><canvas data-stars="70"></canvas></div>
+  <div class="in">
+    <div class="ttl rv"><small>Promise</small><h2>towacoが<br>大切にしていること</h2></div>
+    <div class="values">
+      <div class="val rv"><div class="ic">☾</div><h3>怖がらせない</h3><p>不安をあおる言葉は使いません。どんなカードにも、あなたを守るためのヒントがあると考えています。</p></div>
+      <div class="val rv"><div class="ic">✦</div><h3>決めつけない</h3><p>「こうなる」と断定するのではなく、いくつかの可能性と、心が軽くなる見方をお伝えします。</p></div>
+      <div class="val rv"><div class="ic">✧</div><h3>あなたの選択を尊重する</h3><p>答えを決めるのは、いつもあなた自身。鑑定は、その選択をそっと照らす月あかりでありたいと思っています。</p></div>
+    </div>
+    <p class="sign rv">ひとりで抱えてきた想いを、<br>どうか、ここでは少しだけ下ろしてくださいね。<i>towaco</i></p>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="light" id="faq">
+  <div class="in">
+    <div class="ttl rv"><small>Q &amp; A</small><h2>よくあるご質問</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>占いは初めてで、少し緊張しています。</summary><div class="a">初めての方も大歓迎です。かしこまった言葉は必要ありません。今の気持ちを、思いつくまま書いていただければ大丈夫です。</div></details>
+      <details class="rv"><summary>よくないカードが出たら、と思うと不安です。</summary><div class="a">タロットに「悪いだけのカード」はありません。注意が必要なカードが出たときも、どうすれば心が軽くなるか、やさしい言葉でお伝えします。</div></details>
+      <details class="rv"><summary>相手の生年月日が分からなくても鑑定できますか？</summary><div class="a">はい、できます。数秘術はあなたご自身の生年月日で読み解き、相手の気持ちや二人の流れはタロットで見ていきます。</div></details>
+      <details class="rv"><summary>恋人がいない、片想い、復縁など、どんな恋でも大丈夫ですか？</summary><div class="a">はい。片想い、お付き合い中のすれ違い、復縁、気になる人がいる段階など、どんな恋のお悩みでもどうぞ。言葉にしづらい関係のことも、安心してご相談ください。</div></details>
+      <details class="rv"><summary>オプションは付けたほうがいいですか？</summary><div class="a">基本の鑑定だけでも、数秘術とタロット2枚でしっかりお届けします。もっと深く知りたいことがあるときに、ココナラのサービスページで内容を見てから選んでいただければ十分です。</div></details>
+      <details class="rv"><summary>noteメンバーシップはいつでもやめられますか？</summary><div class="a">はい。noteの設定から、いつでも退会の手続きができます。初月は無料なので、まずは雰囲気を確かめてみてください。</div></details>
+      <details class="rv"><summary>鑑定結果は、必ずそうなるのでしょうか？</summary><div class="a">鑑定は未来を言い切るものではなく、今の心の流れを映すものです。最終的な選択は、いつでもあなたの手の中にあります。参考のひとつとして、やさしく受け取ってくださいね。</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. FINAL CTA -->
+<section class="final" id="final">
+  <div class="sky"><canvas data-stars="120"></canvas></div>
+  <div class="in">
+    <h2 class="rv">今夜のあなたに、<br>やさしい月あかりを。</h2>
+    <p class="rv">モヤモヤしたままでも、大丈夫。<br>まずは無料の3択タロットから、気軽にのぞいてみてください。</p>
+    <div class="btns rv">
+      <a class="btn line" href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">公式LINEで無料タロットを受け取る</a>
+      <a class="btn coco" href="https://coconala.com/services/4562396" target="_blank" rel="noopener">ココナラで個別鑑定を申し込む</a>
+    </div>
+  </div>
+</section>
 </main>
 
+<footer>
+  <div class="logo2">towaco</div>
+  <nav><a href="https://note.com/towa_con" target="_blank" rel="noopener">note</a><a href="https://note.com/towa_con/membership" target="_blank" rel="noopener">月あかりのタロット室</a><a href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">公式LINE</a><a href="https://coconala.com/services/4562396" target="_blank" rel="noopener">ココナラ</a></nav>
+  <p>鑑定は、心を整えるためのヒントとしてお楽しみください。<br>医療・法律・お金に関わるご判断は、専門家へのご相談をおすすめします。</p>
+  <p>© towaco</p>
+</footer>
+
+<div class="fix" id="fix">
+  <a class="btn line" href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener"><small>無料3択タロット</small>公式LINE</a>
+  <a class="btn coco" href="https://coconala.com/services/4562396" target="_blank" rel="noopener"><small>500円から</small>ココナラ鑑定</a>
+</div>
+
 <script>
-const HEADS={
-  A:{lead:"「何を書けばいいか分からない」から卒業。",main:"コピペで使える5つのプロンプトで、あなたの<mark>“最初のnote商品”を1週間で形にする</mark>講座",sub:"知識ゼロ・文章力ゼロからでも、AIと一緒に進めれば大丈夫です。"},
-  B:{lead:"1記事に3時間かけていたあなたへ。",main:"考えるのはAIにまかせて、<mark>あなたは「選ぶだけ」。</mark>",sub:"知識ゼロ・文章力ゼロから始める、note副業の最短ルート"},
-  C:{lead:"作って終わりにしない。",main:"「商品づくり → X集客 → 公式LINEでの販売」までを<mark>1つの流れで学べる</mark>講座",sub:"AI×note収益化を、はじめての方向けに一歩ずつ。"}
-};
-const LIMS={
-  A:'<p><strong>個別サポートは<span class="ph">〔〇〇名〕</span>までとさせていただきます。</strong></p><p>特典⑤の個別チャットサポートは、一人ひとりにきちんと返信できる範囲でお受けしたいため、人数に上限を設けています。枠が埋まった時点で、サポートなしのプランのみのご案内に切り替えます。</p>',
-  B:'<p><strong><span class="ph">〔〇月〇日〕</span>以降は<span class="ph">〔〇〇,〇〇〇円〕</span>に価格を改定する予定です。</strong></p><p>内容の追加に合わせた改定です。現在の価格でご購入いただいた方は、今後追加するコンテンツも追加料金なしでご覧いただけます。</p>',
-  C:'<p><strong>特典<span class="ph">〔③・④〕</span>は、<span class="ph">〔〇月〇日〕</span>までにお申し込みの方への提供となります。</strong></p>'
-};
-const $=id=>document.getElementById(id);
-const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function applyHead(){
-  const h=HEADS[$('sel-head').value];
-  $('h-lead').textContent=h.lead;$('h-main').innerHTML=h.main;$('h-sub').textContent=h.sub;
-}
-function applyLim(){
-  const v=$('sel-lim').value, el=$('limited');
-  if(v==='none'){el.hidden=true;el.innerHTML='';}
-  else{el.hidden=false;el.innerHTML=LIMS[v]+'<p class="note-s">※実際の運用と同じ内容だけを記載してください。</p>';}
-}
-
-/* Convert the LP into the subset of HTML note's editor keeps on paste */
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-function inline(n){
-  if(n.nodeType===3)return esc(n.textContent.replace(/\s+/g,' '));
-  if(n.nodeType!==1||n.hidden&&!n.hasAttribute('data-note-only')||n.hasAttribute('data-skip'))return '';
-  const t=n.tagName, inner=[...n.childNodes].map(inline).join('');
-  if(t==='STRONG'||t==='B')return '<strong>'+inner+'</strong>';
-  if(t==='BR')return '<br>';
-  return inner;
-}
-function block(n){
-  if(n.nodeType===3)return n.textContent.trim()?'<p>'+esc(n.textContent.trim())+'</p>':'';
-  if(n.nodeType!==1)return '';
-  if(n.hasAttribute('data-skip'))return '';
-  if(n.hidden&&!n.hasAttribute('data-note-only'))return '';
-  if(n.classList.contains('note-s')&&n.parentElement.id==='limited')return '';
-  const t=n.tagName, kids=()=>[...n.childNodes].map(block).join('');
-  const txt=()=>[...n.childNodes].map(inline).join('').trim();
-  switch(t){
-    case 'H1':case 'H2':return '<h2>'+n.textContent.replace(/\s+/g,' ').trim()+'</h2>';
-    case 'H3':case 'H4':{
-      const tag=n.querySelector('.tag');
-      const rest=[...n.childNodes].filter(c=>c!==tag).map(c=>c.textContent).join('').trim();
-      let s=(tag?tag.textContent+'：':'')+rest;
-      if(n.closest('.faq'))s='Q. '+s;
-      return '<h3>'+esc(s)+'</h3>';}
-    case 'P':{
-      const s=txt(); if(!s)return '';
-      return '<p>'+(n.classList.contains('a')?'A. ':'')+s+'</p>';}
-    case 'UL':case 'OL':
-      if(n.classList.contains('steps'))return kids();
-      return '<'+t.toLowerCase()+'>'+[...n.children].map(li=>'<li>'+[...li.childNodes].map(inline).join('').trim()+'</li>').join('')+'</'+t.toLowerCase()+'>';
-    case 'LI':return kids();
-    case 'BLOCKQUOTE':return '<blockquote>'+txt()+'</blockquote>';
-    case 'TABLE':
-      return '<ul>'+[...n.tBodies[0].rows].map(r=>'<li><strong>'+esc(r.cells[0].textContent)+'</strong>：'+esc(r.cells[1].textContent)+'</li>').join('')+'</ul>';
-    case 'SECTION':case 'FOOTER':return '<hr>'+kids();
-    case 'A':case 'SPAN':case 'THEAD':return '';
-    default:
-      if(n.classList.contains('voice'))return kids()+'<p></p>';
-      return kids();
+  // 星の瞬き
+  const skies = [...document.querySelectorAll('canvas[data-stars]')].map(cv => {
+    const n = +cv.dataset.stars, ctx = cv.getContext('2d');
+    let stars = [], w = 0, h = 0;
+    const size = () => {
+      const r = Math.min(devicePixelRatio || 1, 2);
+      w = cv.clientWidth; h = cv.clientHeight;
+      cv.width = w * r; cv.height = h * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+      stars = Array.from({length: n}, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.3 + .3,
+        p: Math.random() * 6.28, s: Math.random() * .8 + .3,
+        c: Math.random() < .25 ? '230,205,160' : Math.random() < .5 ? '201,169,196' : '248,244,239'
+      }));
+    };
+    const draw = t => {
+      ctx.clearRect(0, 0, w, h);
+      for (const s of stars) {
+        const a = still ? .7 : .35 + .65 * (.5 + .5 * Math.sin(t / 1000 * s.s + s.p));
+        ctx.beginPath(); ctx.fillStyle = `rgba(${s.c},${a})`;
+        ctx.shadowColor = `rgba(${s.c},${a})`; ctx.shadowBlur = s.r * 4;
+        ctx.arc(s.x, s.y, s.r, 0, 6.28); ctx.fill();
+      }
+    };
+    const ro = new ResizeObserver(() => { size(); draw(0); });
+    ro.observe(cv);
+    return {cv, draw, vis: false};
+  });
+  const skyIo = new IntersectionObserver(es => es.forEach(e => {
+    const s = skies.find(k => k.cv === e.target); if (s) s.vis = e.isIntersecting;
+  }));
+  skies.forEach(s => skyIo.observe(s.cv));
+  if (!still) {
+    const loop = t => { skies.forEach(s => s.vis && s.draw(t)); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
   }
-}
-function noteHtml(){return block($('lp')).replace(/^<hr>/,'').replace(/<p><\/p>/g,'');}
-function noteText(){
-  const d=document.createElement('div');d.innerHTML=noteHtml();
-  return [...d.children].map(e=>{
-    const t=e.tagName;
-    if(t==='H2')return '\n■ '+e.textContent+'\n';
-    if(t==='H3')return '\n▶ '+e.textContent;
-    if(t==='HR')return '\n――――――――――';
-    if(t==='UL'||t==='OL')return [...e.children].map((li,i)=>(t==='OL'?(i+1)+'. ':'・')+li.textContent).join('\n');
-    if(t==='BLOCKQUOTE')return '「'+e.textContent+'」';
-    return e.innerHTML.replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
-  }).join('\n').trim();
-}
-function renderNote(){$('note-article').innerHTML='<p class="title">タイトル欄：たった5つのプロンプトで“売れるnote”が作れる講座</p>'+noteHtml();}
 
-function toast(m){$('toast').textContent=m;}
-function selectArticle(){
-  const r=document.createRange();r.selectNodeContents($('note-article'));
-  const s=getSelection();s.removeAllRanges();s.addRange(r);
-}
-$('copy-rich').addEventListener('click',async()=>{
-  const html=noteHtml(),text=noteText();
-  try{
-    if(!window.ClipboardItem)throw 0;
-    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
-    toast('コピーしました。noteの本文欄に貼り付けてください。');
-  }catch(e){
-    selectArticle();
-    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
-    toast(ok?'コピーしました。noteの本文欄に貼り付けてください。':'自動でコピーできませんでした。左の記事を選択したので、⌘C（Ctrl+C）でコピーしてください。');
-  }
-});
-$('copy-plain').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(noteText());toast('テキストをコピーしました。見出しはnote上で設定してください。');}
-  catch(e){selectArticle();toast('自動でコピーできませんでした。記事を選択したので、⌘C（Ctrl+C）でコピーしてください。');}
-});
+  // スクロールで文字がふわっと現れる
+  const rvIo = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('on'); rvIo.unobserve(e.target); }
+  }), {rootMargin: '0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(el => rvIo.observe(el));
 
-/* ---- LINE step messages ---- */
-const LINE_LIM={
-  A:'※個別サポートは〔〇〇名〕までとさせていただいています。枠が埋まった時点で、サポートなしのプランのみのご案内に切り替えます。',
-  B:'※〔〇月〇日〕以降は〔〇〇,〇〇〇円〕に価格を改定する予定です。今の価格でお申し込みいただいた方は、今後追加するコンテンツも追加料金なしでご覧いただけます。',
-  C:'※特典〔③・④〕は、〔〇月〇日〕までにお申し込みの方への提供です。'
-};
-const LINE_REMIND={
-  A:'こんばんは、〔あなたの名前〕です。\n\n先日ご案内した講座の個別サポート枠が、残り〔〇名〕になりました。\n\n枠が埋まった後も講座にはお申し込みいただけますが、サポートなしのプランになります。\n\n迷っている方の参考になればと思い、お知らせしました。\n\n▼講座の詳細はこちら\n〔講座ページのURL〕',
-  B:'こんばんは、〔あなたの名前〕です。\n\n〔〇月〇日〕から、講座の価格を〔〇〇,〇〇〇円〕に改定します。\n今の価格（29,800円）でのお申し込みは、〔〇月〇日 〇時〕までです。\n\n迷っている方の参考になればと思い、お知らせしました。\n\n▼講座の詳細はこちら\n〔講座ページのURL〕',
-  C:'こんばんは、〔あなたの名前〕です。\n\n講座の特典〔③・④〕は、〔〇月〇日〕までにお申し込みの方が対象です。\n\n講座そのものは期限後もお申し込みいただけますが、この2つの特典はつかなくなります。\n\n迷っている方の参考になればと思い、お知らせしました。\n\n▼講座の詳細はこちら\n〔講座ページのURL〕'
-};
-function lineDays(){
-  const lim=$('sel-lim').value;
-  const days=[
-    {tab:'1日目',when:'友だち追加の直後',title:'あいさつと5日間の流れ',goal:'安心して読み進めてもらう',b:[
-      '友だち追加ありがとうございます！\n〔あなたの名前〕です。\n\nこのLINEでは、「AIを使って、知識ゼロ・文章力ゼロから自分のnote商品をつくる方法」を、5日間に分けてお届けします。\n\n【これからお届けする内容】\n1日目：自己紹介とこのLINEについて\n2日目：副業が続かない本当の理由\n3日目：AIに「考える部分」をまかせる方法\n4日目：作った商品を売る流れの全体像\n5日目：講座のご案内\n\n毎日〔20時〕ごろにお届けします。1通3分ほどで読めるので、スキマ時間にどうぞ。',
-      '少しだけ自己紹介させてください。\n\n〔以前の状況（例：会社員で子育て中、副業に使える時間は1日30分ほどだった など）〕\n\n〔AIとnoteを使い始めてからの変化（事実のみ）〕\n\n同じように「時間がない」「文章が苦手」という方の力になれたらと思い、このLINEを始めました。',
-      '登録のお礼に、特典をお渡しします。\n\n🎁〔登録特典の名前（例：ジャンル発掘プロンプト3選）〕\n▼受け取りはこちら\n〔特典のURL〕\n\n質問や感想は、このトークにそのまま送ってくださいね。すべて目を通しています。'
-    ]},
-    {tab:'2日目',when:'1日後 〔20:00〕',title:'副業が続かない本当の理由',goal:'悩みに共感し、原因を言葉にする',b:[
-      'こんばんは、〔あなたの名前〕です。\n\n今日は「副業が続かない本当の理由」についてお話しします。\n\nこんな経験はありませんか？\n\n・ブログを書いてみたけど、1記事に3時間かかった\n・何を書けばいいか分からず、手が止まった\n・作ってはみたけど、売り方が分からなかった',
-      '実はこれ、能力や根気の問題ではないんです。\n\n多くの人がつまずくのは、\n\n① ゼロからネタや文章をひねり出す\n② 作ったあとの売り方を知らない\n\nこの2つを、全部自分の頭だけでやろうとしているから。\n\n時間がない人ほど、ここで体力を使い切って、最初の1つを完成させる前に力尽きてしまいます。',
-      '逆に言えば、\n\n①は AI にまかせる\n②は「型」を使う\n\nこの2つを押さえるだけで、進み方がかなり変わります。\n\n明日は、①の「AIにまかせる」を実際にやってみます。スマホだけでできるので、楽しみにしていてくださいね。'
-    ]},
-    {tab:'3日目',when:'2日後 〔20:00〕',title:'AIに考える部分をまかせる',goal:'小さな「できた」を体験してもらう',b:[
-      'こんばんは、〔あなたの名前〕です。\n\n今日は約束どおり、AIに「考える部分」をまかせてみましょう。\n\n用意するのは、無料のChatGPTだけです。\n次の吹き出しの文章を長押ししてコピーし、ChatGPTにそのまま貼り付けて送ってみてください。',
-      {code:true,text:'副業・AI活用に興味がある初心者が抱えている悩みを20個、具体的にリストアップして'},
-      'どうでしたか？\n\n自分で考えたら30分はかかりそうな悩みのリストが、数秒で出てきたと思います。\n\nこの中に「これ、昔の自分も悩んでた」と思うものがあれば、それがあなたの商品のタネになります。\n\nやってみた方は「やってみた」とだけ返信してくださいね。リストから選ぶときのコツをお送りします。'
-    ]},
-    {tab:'自動応答',when:'「やってみた」と返信があったとき',title:'キーワード応答：やってみた',goal:'行動してくれた人に、すぐ次のヒントを渡す',b:[
-      '試してくださってありがとうございます！\n\nリストから選ぶときのコツは3つです。\n\n① 自分も経験したことがある悩み\n② 今でも身近な人が困っている悩み\n③ 解決までの手順を、自分の言葉で説明できる悩み\n\n2つ以上当てはまるものが、あなたの商品のタネの候補です。\n\n明日は、そのタネを「売れる形」にする流れをお話ししますね。'
-    ]},
-    {tab:'4日目',when:'3日後 〔20:00〕',title:'売る流れの全体像',goal:'仕組みのイメージを持ってもらい、講座を予告する',b:[
-      'こんばんは、〔あなたの名前〕です。\n\n今日は、作った商品を「売る流れ」の全体像をお話しします。\n\n流れはシンプルで、この4段階です。\n\n① Xで知ってもらう\n② 無料noteで役に立つ情報を届ける\n③ 330円のお試しnoteで、もう一歩深く\n④ 公式LINEで、じっくり信頼関係をつくる\n\n実は、いま読んでいただいているこのLINEも④にあたります。',
-      '一度この流れを作っておけば、あなたが仕事や家事をしている間にも、noteやLINEが案内を続けてくれます。\n\nもちろん、最初から売れるとは限りません。数字を見ながら少しずつ直していくことは必要です。\n\nそれでも、「毎回ゼロから頑張る」状態からは抜け出せます。',
-      '〔受講者の声、またはご自身の実例を1つ（実際のものだけ）〕\n\n明日は、ここまでお話しした内容を順番どおりに学べる講座のご案内をさせてください。\n\n興味がなければ、読み流していただいて大丈夫です。'
-    ]},
-    {tab:'5日目',when:'4日後 〔20:00〕',title:'講座のご案内',goal:'押しつけずに、講座の内容と価格を正直に伝える',b:[
-      'こんばんは、〔あなたの名前〕です。\n5日間読んでくださって、ありがとうございました。\n\n今日は、お約束していた講座のご案内です。\n\n『たった5つのプロンプトで“売れるnote”が作れる講座』\n\n知識ゼロ・文章力ゼロから、\n・AIで商品の中身をつくる\n・売れるnoteの形に整える\n・X → note → 公式LINEの販売の流れをつくる\nまでを、Step0〜5の順番どおりに進められる講座です。\n\n用意するのは、無料のAIツールだけです。',
-      '【受講特典】\n① 商材自動生成プロンプト集 50選\n② 売れるnote構成 穴埋めテンプレート\n③ 告知用Xポスト型紙 100選\n④ 公式LINE 5日間ステップ台本テンプレート\n⑤ 30日間の個別チャットサポート\n\n【受講料】29,800円（税込）\n\n正直にお伝えすると、売上は取り組む量やジャンルによって変わるので、「必ず稼げる」とはお約束できません。\n\nお約束できるのは、「売るための商品と流れを、迷わず形にできる状態」になることです。いちばん挫折しやすい「最初の1つを完成させる」までは、⑤のサポートで一緒に進めます。',
-      (lim!=='none'?LINE_LIM[lim]+'\n\n':'')+'▼講座の詳しい内容はこちら\n〔講座ページのURL〕\n\n「自分にもできるかな」と迷っている方は、このトークで気軽に質問してくださいね。\n\n無理におすすめすることはしません。あなたに合うかどうか、一緒に考えます。'
-    ]}
+  // 3択カード
+  const msgs = [
+    {t: 'A｜月のカード<br>「待つ時間も、育てている時間」',
+     b: '返事が来ない時間や、気持ちが見えない時間は、とても長く感じますよね。でもその間にも、二人のあいだの何かは静かに育っているのかもしれません。今は答えを急がず、自分の毎日を少し丁寧に過ごしてみて。心に余白ができたとき、見えてくるものがありそうです。'},
+    {t: 'B｜星のカード<br>「小さな本音を、ひとつだけ」',
+     b: '相手の気持ちを考えすぎて、自分の気持ちを後回しにしていませんか。全部を伝えなくても大丈夫。「うれしかった」「会えてよかった」——そんな小さな本音をひとつ届けてみると、関係の空気がふっとやわらぐことがありそうです。'},
+    {t: 'C｜光のカード<br>「あなたの笑顔が、いちばんの道しるべ」',
+     b: 'あの人のことで頭がいっぱいの今だからこそ、あなた自身が心地よくいられる時間を大切にしてみて。好きなものに触れて、ほっとできる場所で深呼吸を。あなたがやわらかく笑えているとき、恋の流れも自然とやさしい方へ向かっていきそうです。'}
   ];
-  if(lim!=='none')days.push({tab:'締切前日',when:'締切・枠の上限の前日',title:'リマインド',goal:'迷っている人に、期限を事実のまま伝える',b:[LINE_REMIND[lim]]});
-  return days;
-}
-let curDay=0;
-const phHtml=s=>esc(s).replace(/〔[^〕]*〕/g,m=>'<span class="ph">'+m+'</span>');
-const bText=b=>typeof b==='string'?b:b.text;
-function renderLine(){
-  const days=lineDays(); if(curDay>=days.length)curDay=0;
-  $('days').innerHTML=days.map((d,i)=>'<button role="tab" aria-selected="'+(i===curDay)+'" data-i="'+i+'"><b>'+d.tab+'</b><span>'+esc(d.when)+'</span></button>').join('');
-  const d=days[curDay];
-  $('chat-head').innerHTML='<strong>'+esc(d.title)+'</strong>配信タイミング：'+phHtml(d.when)+'<br>ねらい：'+esc(d.goal);
-  $('bubbles').innerHTML=d.b.map((b,i)=>{
-    const t=bText(b), n=[...t].length, over=n>500;
-    return '<div class="bubble'+(b.code?' code':'')+'" data-i="'+i+'"><span class="who">吹き出し '+(i+1)+'/'+d.b.length+'</span><span class="txt">'+phHtml(t)+'</span><span class="meta'+(over?' over':'')+'">'+n+'文字'+(over?'（長いので分けてください）':'')+'<button data-copy="'+i+'">コピー</button></span></div>';
-  }).join('');
-  $('toast-line').textContent='';
-}
-function selectEl(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);}
-async function copyText(text,el,okMsg){
-  try{await navigator.clipboard.writeText(text);$('toast-line').textContent=okMsg;}
-  catch(e){selectEl(el);$('toast-line').textContent='自動でコピーできませんでした。文面を選択したので、⌘C（Ctrl+C）でコピーしてください。';}
-}
-$('days').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;curDay=+b.dataset.i;renderLine();});
-$('bubbles').addEventListener('click',e=>{
-  const b=e.target.closest('button[data-copy]');if(!b)return;
-  const i=+b.dataset.copy, d=lineDays()[curDay];
-  copyText(bText(d.b[i]),b.closest('.bubble').querySelector('.txt'),'吹き出し'+(i+1)+'をコピーしました。');
-});
-$('copy-day').addEventListener('click',()=>{
-  const d=lineDays()[curDay];
-  copyText(d.b.map(bText).join('\n\n――――――――――\n\n'),$('bubbles'),'この日の吹き出しをコピーしました（区切り線の位置で吹き出しを分けてください）。');
-});
+  const picks = document.getElementById('picks'), box = document.getElementById('msg');
+  const reset = () => {
+    picks.classList.remove('done');
+    picks.querySelectorAll('.pick').forEach(p => { p.classList.remove('open'); p.disabled = false; });
+    box.innerHTML = '<p class="prompt">カードをタップすると、そっと開きます</p>';
+  };
+  picks.addEventListener('click', e => {
+    const p = e.target.closest('.pick');
+    if (!p || picks.classList.contains('done')) return;
+    const m = msgs[+p.dataset.k];
+    p.classList.add('open'); picks.classList.add('done');
+    picks.querySelectorAll('.pick').forEach(x => x.disabled = true);
+    box.innerHTML = `<div class="msgbox rv"><h3>${m.t}</h3><p>${m.b}</p><p class="hint">もっと詳しく知りたいときは、あなたの生年月日とカード2枚で個別に読み解きます。</p><button class="again" type="button">もう一度えらぶ</button></div>`;
+    const mb = box.firstElementChild;
+    setTimeout(() => mb.classList.add('on'), still ? 0 : 500);
+    mb.querySelector('.again').addEventListener('click', reset);
+  });
 
-const VIEWS=['lp','note','line'];
-function showTab(which){
-  if(!VIEWS.includes(which))which='lp';
-  VIEWS.forEach(v=>{$('tab-'+v).setAttribute('aria-selected',v===which);$('view-'+v).hidden=v!==which;});
-  if(which==='note')renderNote();
-  if(which==='line')renderLine();
-  store.set('lp-tab',which);
+  // 固定ボタン：最終CTAが見えている間だけ隠す
+  const fix = document.getElementById('fix');
+  const seen = new Set();
+  const fixIo = new IntersectionObserver(es => {
+    es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target));
+    fix.classList.toggle('hide', seen.size > 0);
+  }, {threshold: .35});
+  fixIo.observe(document.getElementById('final'));
 }
-VIEWS.forEach(v=>$('tab-'+v).addEventListener('click',()=>showTab(v)));
-['sel-head','sel-lim'].forEach(id=>{
-  const saved=store.get(id);if(saved&&[...$(id).options].some(o=>o.value===saved))$(id).value=saved;
-  $(id).addEventListener('change',()=>{store.set(id,$(id).value);applyHead();applyLim();renderNote();renderLine();});
-});
-applyHead();applyLim();
-const h=location.hash.slice(1);
-showTab(VIEWS.includes(h)?h:(store.get('lp-tab')||'lp'));
 </script>
-
-</body></html>
+</body>
+</html>
