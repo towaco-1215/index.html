@@ -22,7 +22,8 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--night2);color:var(--pearl);font:400 16px/2 var(--mincho);letter-spacing:.06em;overflow-x:clip;
   padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3,p{margin:0;font-weight:400}
-h1,h2,h3,.ttl p,.after,.lead,.methodnote,.sign,.final p{word-break:auto-phrase}
+body{word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+p,li,summary,.a{text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .in{max-width:1040px;margin:0 auto;padding-inline:clamp(20px,5vw,40px)}
@@ -181,6 +182,7 @@ section{padding-block:clamp(72px,12vw,128px);position:relative}
 .faq summary::before{content:"Q";position:absolute;left:22px;top:15px;font:400 22px/1.4 var(--latin);color:var(--lav)}
 .faq summary::after{content:"";position:absolute;right:24px;top:50%;width:9px;height:9px;border-right:1px solid var(--lav);border-bottom:1px solid var(--lav);translate:0 -70%;rotate:45deg;transition:rotate .4s}
 .faq details[open] summary::after{rotate:225deg;translate:0 -20%}
+@media(max-width:420px){.faq summary{padding:16px 40px 16px 48px}.faq summary::before,.faq .a::before{left:18px}.faq .a{padding:0 20px 20px 48px!important}}
 .faq .a{padding:0 26px 22px 56px;font-size:14.5px;line-height:2.05;color:var(--soft);position:relative}
 .faq .a::before{content:"A";position:absolute;left:22px;top:-2px;font:400 22px/1.4 var(--latin);color:var(--mauve)}
 
@@ -239,10 +241,10 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
   <div class="shade"></div>
   <div class="sky"><canvas data-stars="60"></canvas></div>
   <div class="logo">towaco</div>
-  <h1 class="rv"><span>恋のモヤモヤに、</span><span>月あかりを。</span></h1>
+  <h1 class="rv"><span>恋の<wbr>モヤモヤに、</span><span>月あかりを。</span></h1>
 </header>
 <div class="intro">
-  <p class="lead rv">あの人の気持ちが分からなくて、<br>眠れない夜があってもいいんです。<br>数秘術とタロットで、あなたの心に<br>やわらかな光をそっと灯します。</p>
+  <p class="lead rv">あの<wbr>人の<wbr>気持ちが<wbr>分からなくて、<br>眠れない<wbr>夜が<wbr>あっても<wbr>いいんです。<br>数秘術と<wbr>タロットで、<wbr>あなたの<wbr>心に<br>やわらかな<wbr>光を<wbr>そっと<wbr>灯します。</p>
   <a class="scrollhint" href="#worry">scroll</a>
 </div>
 
@@ -250,16 +252,16 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
 <!-- 2. WORRY -->
 <section class="light" id="worry">
   <div class="in">
-    <div class="ttl rv"><small>Your heart</small><h2>こんなお悩み、<br>ありませんか？</h2></div>
+    <div class="ttl rv"><small>Your heart</small><h2>こんな<wbr>お悩み、<br>ありませんか？</h2></div>
     <ul class="worries">
-      <li class="rv">返信が遅いと、嫌われたのかなと考えてしまう</li>
-      <li class="rv">いい感じだったのに、急に距離ができた気がする</li>
-      <li class="rv">この関係がこの先どうなるのか、ずっと答えが出ない</li>
-      <li class="rv">相手の本音が知りたい。でも聞く勇気が出ない</li>
-      <li class="rv">友だちに話すほどではないけれど、一人で抱えるのは少し苦しい</li>
-      <li class="rv">恋をすると、自分らしくいられなくなってしまう</li>
+      <li class="rv">返信が<wbr>遅いと、<wbr>嫌われたのかなと<wbr>考えてしまう</li>
+      <li class="rv">いい<wbr>感じだったのに、<wbr>急に<wbr>距離が<wbr>できた<wbr>気が<wbr>する</li>
+      <li class="rv">この<wbr>関係が<wbr>この<wbr>先どうなるのか、<wbr>ずっと<wbr>答えが<wbr>出ない</li>
+      <li class="rv">相手の<wbr>本音が<wbr>知りたい。<wbr>でも<wbr>聞く<wbr>勇気が<wbr>出ない</li>
+      <li class="rv">友だちに<wbr>話すほどではないけれど、<wbr>一人で<wbr>抱えるのは<wbr>少し<wbr>苦しい</li>
+      <li class="rv">恋を<wbr>すると、<wbr>自分らしく<wbr>いられなくなってしまう</li>
     </ul>
-    <p class="after rv">どれか一つでも当てはまったなら、<br>それは<em>あなたが、誰かを大切に想っている証</em>です。<br>そのモヤモヤを、一緒にほどいていきませんか。</p>
+    <p class="after rv">どれか<wbr>一つでも<wbr>当てはまったなら、<br>それは<em>あなたが、<wbr>誰かを<wbr>大切に<wbr>想っている<wbr>証</em>です。<br>その<wbr>モヤモヤを、<wbr>一緒に<wbr>ほどいていきませんか。</p>
   </div>
 </section>
 
@@ -267,20 +269,20 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
 <section class="choice" id="try">
   <div class="sky"><canvas data-stars="90"></canvas></div>
   <div class="in">
-    <div class="ttl rv"><small>Moon message</small><h2>今のあなたへの<br>メッセージを受け取る</h2><p>深呼吸をひとつ。<br>直感で、気になる一枚を選んでみてください。</p></div>
+    <div class="ttl rv"><small>Moon message</small><h2>今の<wbr>あなたへの<br>メッセージを<wbr>受け取る</h2><p>深呼吸を<wbr>ひとつ。<br>直感で、<wbr>気に<wbr>なる<wbr>一枚を<wbr>選んで<wbr>みてください。</p></div>
     <div class="picks rv" id="picks">
       <button class="pick" data-k="0" aria-label="カードAを選ぶ"><span class="face"><b><span>A<em>月</em></span></b><s>☾</s></span></button>
       <button class="pick" data-k="1" aria-label="カードBを選ぶ"><span class="face"><b><span>B<em>星</em></span></b><s>✦</s></span></button>
       <button class="pick" data-k="2" aria-label="カードCを選ぶ"><span class="face"><b><span>C<em>光</em></span></b><s>✧</s></span></button>
     </div>
-    <div class="msg" id="msg" aria-live="polite"><p class="prompt">カードをタップすると、そっと開きます</p></div>
+    <div class="msg" id="msg" aria-live="polite"><p class="prompt">カードを<wbr>タップすると、<wbr>そっと<wbr>開きます</p></div>
   </div>
 </section>
 
 <!-- 4. METHOD -->
 <section class="light mist" id="method">
   <div class="in">
-    <div class="ttl rv"><small>Reading</small><h2>towacoの鑑定について</h2><p>生まれ持った「あなたらしさ」と、<br>今この瞬間の「心の流れ」。二つの光を重ねて読み解きます。</p></div>
+    <div class="ttl rv"><small>Reading</small><h2>towacoの<wbr>鑑定に<wbr>ついて</h2><p>生まれ<wbr>持った<wbr>「あなたらしさ」と、<br>今<wbr>この<wbr>瞬間の<wbr>「心の<wbr>流れ」。<br>二つの<wbr>光を<wbr>重ねて<wbr>読み解きます。</p></div>
     <div class="mwrap">
     <figure class="desk rv" style="margin:0">
       <div class="dscene" id="deskScene"><div class="dkb">
@@ -293,21 +295,21 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
     <div class="method">
       <div class="mcard rv">
         <svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="none" stroke="#C9A9C4"/><circle cx="48" cy="48" r="30" fill="none" stroke="#E6CDA0" stroke-dasharray="2 5"/><text x="48" y="60" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="36" fill="#7A6AAE">7</text></svg>
-        <h3>数秘術（ライフパス）</h3>
+        <h3>数秘術<wbr>（ライフパス）</h3>
         <p class="sub">Life path number</p>
-        <p>生年月日から導く「ライフパス数」で、あなたの本質や恋愛での心の動き方を読み解きます。なぜ同じところで悩んでしまうのか、どんな愛し方が心地よいのか。自分を知ることが、恋をラクにする最初の一歩になります。</p>
+        <p>生年月日から<wbr>導く<wbr>「ライフパス数」で、<wbr>あなたの<wbr>本質や<wbr>恋愛での<wbr>心の<wbr>動き方を<wbr>読み解きます。<wbr>なぜ<wbr>同じ<wbr>ところで<wbr>悩んでしまうのか、<wbr>どんな<wbr>愛し方が<wbr>心地よいのか。<wbr>自分を<wbr>知ることが、<wbr>恋を<wbr>ラクに<wbr>する<wbr>最初の<wbr>一歩に<wbr>なります。</p>
       </div>
       <div class="times rv" aria-hidden="true">×</div>
       <div class="mcard rv">
         <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="18" y="18" width="34" height="56" rx="5" fill="#7A6AAE" transform="rotate(-8 35 46)"/><rect x="44" y="20" width="34" height="56" rx="5" fill="#25295A" stroke="#E6CDA0" transform="rotate(8 61 48)"/><text x="62" y="54" text-anchor="middle" font-size="16" fill="#E6CDA0" transform="rotate(8 61 48)">☾</text></svg>
-        <h3>タロット2枚（ツーオラクル）</h3>
+        <h3>タロット2枚<wbr>（ツーオラクル）</h3>
         <p class="sub">Two oracle</p>
-        <p>2枚のカードで、今の状況と、これからのヒントをやさしく照らします。白黒をはっきりさせるのではなく、あなたが自分で選んでいけるように、心の整理をお手伝いする読み方です。</p>
-        <div class="two"><span>1枚目　いまの心模様</span><span>2枚目　これからのヒント</span></div>
+        <p>2枚の<wbr>カードで、<wbr>今の<wbr>状況と、<wbr>これからの<wbr>ヒントを<wbr>やさしく<wbr>照らします。<wbr>白黒を<wbr>はっきりさせるのではなく、<wbr>あなたが<wbr>自分で<wbr>選んでいけるように、<wbr>心の<wbr>整理を<wbr>お手伝いする<wbr>読み方です。</p>
+        <div class="two"><span>1枚目　いまの<wbr>心模様</span><span>2枚目　これからの<wbr>ヒント</span></div>
       </div>
     </div>
     </div>
-    <p class="methodnote rv">「あの人はどう思っている？」の答えを探しながら、<br>最後には「わたしはどうしたい？」に、そっと戻ってこられるように。</p>
+    <p class="methodnote rv">「あの<wbr>人は<wbr>どう<wbr>思っている？」の<wbr>答えを<wbr>探しながら、<br>最後には<wbr>「わたしは<wbr>どうしたい？」に、<wbr>そっと<wbr>戻って<wbr>こられるように。</p>
   </div>
 </section>
 
@@ -315,35 +317,35 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
 <section class="entries" id="entries">
   <div class="sky"><canvas data-stars="80"></canvas></div>
   <div class="in" style="position:relative">
-    <div class="ttl rv"><small>Four doors</small><h2>月あかりへの、4つの入口</h2><p>今のあなたに合うところから、気軽にどうぞ。</p></div>
+    <div class="ttl rv"><small>Four doors</small><h2>月あかりへの、<wbr>4つの<wbr>入口</h2><p>今の<wbr>あなたに<wbr>合う<wbr>ところから、<wbr>気軽に<wbr>どうぞ。</p></div>
     <div class="grid4">
       <a class="entry rv" href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">
-        <span class="tag">まずはここから</span>
+        <span class="tag">まずは<wbr>ここから</span>
         <h3>公式LINE</h3>
-        <p>毎月届く、無料の3択タロット。月に一度、自分の心を見つめる小さな時間をお届けします。</p>
-        <span class="price"><b>無料</b>　今月の3択タロット</span>
-        <span class="go">LINEで受け取る</span>
+        <p>毎月<wbr>届く、<wbr>無料の<wbr>3択タロット。<wbr>月に<wbr>一度、<wbr>自分の<wbr>心を<wbr>見つめる<wbr>小さな<wbr>時間を<wbr>お届けします。</p>
+        <span class="price"><b>無料</b>　<wbr>今月の<wbr>3択タロット</span>
+        <span class="go">LINEで<wbr>受け取る</span>
       </a>
       <a class="entry main rv" href="https://coconala.com/services/4562396" target="_blank" rel="noopener">
         <span class="tag">個別鑑定</span>
         <h3>ココナラ個別鑑定</h3>
-        <p>あなたのお悩みに合わせて、数秘術×タロット2枚で丁寧に読み解きます。2日以内にお届けします。</p>
+        <p>あなたの<wbr>お悩みに<wbr>合わせて、<wbr>数秘術×タロット2枚で<wbr>丁寧に<wbr>読み解きます。<wbr>2日以内に<wbr>お届けします。</p>
         <span class="price"><b>500</b>円〜<br>オプション　+1,000円／+2,500円</span>
-        <span class="go">鑑定の詳細を見る</span>
+        <span class="go">鑑定の<wbr>詳細を<wbr>見る</span>
       </a>
       <a class="entry rv" href="https://note.com/towa_con/membership" target="_blank" rel="noopener">
-        <span class="tag">ゆっくり続けたい方へ</span>
-        <h3>note メンバーシップ<br>「月あかりのタロット室」</h3>
-        <p>月の流れに合わせたメッセージを、じっくり読める場所。自分のペースで心を整えたい方に。</p>
+        <span class="tag">ゆっくり続けたい<wbr>方へ</span>
+        <h3>note メンバーシップ<br>「月あかりの<wbr>タロット室」</h3>
+        <p>月の<wbr>流れに<wbr>合わせた<wbr>メッセージを、<wbr>じっくり読める<wbr>場所。<wbr>自分の<wbr>ペースで<wbr>心を<wbr>整えたい方に。</p>
         <span class="price"><b>490</b>円／月　初月無料</span>
-        <span class="go">タロット室をのぞく</span>
+        <span class="go">タロット室を<wbr>のぞく</span>
       </a>
       <a class="entry rv" href="https://note.com/towa_con" target="_blank" rel="noopener">
         <span class="tag">読みもの</span>
         <h3>note 無料記事</h3>
-        <p>恋のモヤモヤとの付き合い方や、カードのメッセージを綴っています。眠る前のひとときにどうぞ。</p>
-        <span class="price"><b>無料</b>　いつでも読めます</span>
-        <span class="go">記事を読む</span>
+        <p>恋の<wbr>モヤモヤとの<wbr>付き合い<wbr>方や、<wbr>カードの<wbr>メッセージを<wbr>綴っています。<wbr>眠る<wbr>前の<wbr>ひとときに<wbr>どうぞ。</p>
+        <span class="price"><b>無料</b>　いつでも<wbr>読めます</span>
+        <span class="go">記事を<wbr>読む</span>
       </a>
     </div>
   </div>
@@ -352,16 +354,16 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
 <!-- 6. FLOW -->
 <section class="light" id="flow">
   <div class="in">
-    <div class="ttl rv"><small>How to receive</small><h2>鑑定の受け取り方</h2><p>ココナラ個別鑑定の流れです。</p></div>
+    <div class="ttl rv"><small>How to receive</small><h2>鑑定の<wbr>受け取り方</h2><p>ココナラ個別鑑定の<wbr>流れです。</p></div>
     <ol class="steps">
-      <li class="rv"><span class="n">1</span><div><h3>ココナラでご購入</h3><p>サービスページから、基本鑑定と必要なオプションを選んでお申し込みください。</p></div></li>
-      <li class="rv"><span class="n">2</span><div><h3>生年月日とお悩みを送る</h3><p>あなたの生年月日と、今気になっていることを教えてください。うまく言葉にできなくても大丈夫です。</p></div></li>
-      <li class="rv"><span class="n">3</span><div><h3>心をこめて鑑定</h3><p>ライフパス数を読み解き、2枚のカードを引いて、あなたのためだけのメッセージを綴ります。</p></div></li>
-      <li class="rv"><span class="n">4</span><div><h3>2日以内にお届け</h3><p>ココナラのトークルームでお届けします。好きな時間に、何度でも読み返してください。</p></div></li>
+      <li class="rv"><span class="n">1</span><div><h3>ココナラで<wbr>ご購入</h3><p>サービスページから、<wbr>基本鑑定と<wbr>必要な<wbr>オプションを<wbr>選んで<wbr>お申し込みください。</p></div></li>
+      <li class="rv"><span class="n">2</span><div><h3>生年月日と<wbr>お悩みを<wbr>送る</h3><p>あなたの<wbr>生年月日と、<wbr>今気に<wbr>なっている<wbr>ことを<wbr>教えてください。<wbr>うまく<wbr>言葉に<wbr>できなくても<wbr>大丈夫です。</p></div></li>
+      <li class="rv"><span class="n">3</span><div><h3>心を<wbr>こめて<wbr>鑑定</h3><p>ライフパス数を<wbr>読み解き、<wbr>2枚の<wbr>カードを<wbr>引いて、<wbr>あなたの<wbr>ためだけの<wbr>メッセージを<wbr>綴ります。</p></div></li>
+      <li class="rv"><span class="n">4</span><div><h3>2日以内に<wbr>お届け</h3><p>ココナラの<wbr>トークルームで<wbr>お届けします。<wbr>好きな<wbr>時間に、<wbr>何度でも<wbr>読み返してください。</p></div></li>
     </ol>
     <div class="receive rv"><img src="img/crystal.webp" alt="" loading="lazy"><div>
-      <h3>メッセージを受け取るときに</h3>
-      <p>カードが映すのは「決まった未来」ではなく、今の心の流れです。ぴんとくる言葉だけを大切に、合わないと感じたところは手放してかまいません。読み終えたとき、少し呼吸がしやすくなっていたら、それがいちばんの受け取り方です。</p>
+      <h3>メッセージを<wbr>受け取る<wbr>ときに</h3>
+      <p>カードが<wbr>映すのは<wbr>「決まった<wbr>未来」ではなく、<wbr>今の<wbr>心の<wbr>流れです。<wbr>ぴんとくる<wbr>言葉だけを<wbr>大切に、<wbr>合わないと<wbr>感じた<wbr>ところは<wbr>手放してかまいません。<wbr>読み終えた<wbr>とき、<wbr>少し<wbr>呼吸が<wbr>しやすくなっていたら、<wbr>それが<wbr>いちばんの<wbr>受け取り方です。</p>
     </div></div>
   </div>
 </section>
@@ -370,28 +372,28 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
 <section class="choice" id="values">
   <div class="sky"><canvas data-stars="70"></canvas></div>
   <div class="in">
-    <div class="ttl rv"><small>Promise</small><h2>towacoが<br>大切にしていること</h2></div>
+    <div class="ttl rv"><small>Promise</small><h2>towacoが<br>大切に<wbr>している<wbr>こと</h2></div>
     <div class="values">
-      <div class="val rv"><div class="ic">☾</div><h3>怖がらせない</h3><p>不安をあおる言葉は使いません。どんなカードにも、あなたを守るためのヒントがあると考えています。</p></div>
-      <div class="val rv"><div class="ic">✦</div><h3>決めつけない</h3><p>「こうなる」と断定するのではなく、いくつかの可能性と、心が軽くなる見方をお伝えします。</p></div>
-      <div class="val rv"><div class="ic">✧</div><h3>あなたの選択を尊重する</h3><p>答えを決めるのは、いつもあなた自身。鑑定は、その選択をそっと照らす月あかりでありたいと思っています。</p></div>
+      <div class="val rv"><div class="ic">☾</div><h3>怖がらせない</h3><p>不安を<wbr>あおる<wbr>言葉は<wbr>使いません。<wbr>どんな<wbr>カードにも、<wbr>あなたを<wbr>守る<wbr>ための<wbr>ヒントが<wbr>あると<wbr>考えています。</p></div>
+      <div class="val rv"><div class="ic">✦</div><h3>決めつけない</h3><p>「こうなる」と<wbr>断定するのではなく、<wbr>いくつかの<wbr>可能性と、<wbr>心が<wbr>軽くなる<wbr>見方を<wbr>お伝えします。</p></div>
+      <div class="val rv"><div class="ic">✧</div><h3>あなたの<wbr>選択を<wbr>尊重する</h3><p>答えを<wbr>決めるのは、<wbr>いつも<wbr>あなた<wbr>自身。<wbr>鑑定は、<wbr>その<wbr>選択を<wbr>そっと<wbr>照らす<wbr>月あかりで<wbr>ありたいと<wbr>思っています。</p></div>
     </div>
-    <p class="sign rv"><img src="img/lavender.webp" alt="" loading="lazy">ひとりで抱えてきた想いを、<br>どうか、ここでは少しだけ下ろしてくださいね。<i>towaco</i></p>
+    <p class="sign rv"><img src="img/lavender.webp" alt="" loading="lazy">ひとりで<wbr>抱えてきた<wbr>想いを、<br>どうか、<wbr>ここでは<wbr>少しだけ<wbr>下ろしてくださいね。<i>towaco</i></p>
   </div>
 </section>
 
 <!-- 8. FAQ -->
 <section class="light" id="faq">
   <div class="in">
-    <div class="ttl rv"><small>Q &amp; A</small><h2>よくあるご質問</h2></div>
+    <div class="ttl rv"><small>Q &amp; A</small><h2>よく<wbr>ある<wbr>ご質問</h2></div>
     <div class="faq">
-      <details class="rv"><summary>占いは初めてで、少し緊張しています。</summary><div class="a">初めての方も大歓迎です。かしこまった言葉は必要ありません。今の気持ちを、思いつくまま書いていただければ大丈夫です。</div></details>
-      <details class="rv"><summary>よくないカードが出たら、と思うと不安です。</summary><div class="a">タロットに「悪いだけのカード」はありません。注意が必要なカードが出たときも、どうすれば心が軽くなるか、やさしい言葉でお伝えします。</div></details>
-      <details class="rv"><summary>相手の生年月日が分からなくても鑑定できますか？</summary><div class="a">はい、できます。数秘術はあなたご自身の生年月日で読み解き、相手の気持ちや二人の流れはタロットで見ていきます。</div></details>
-      <details class="rv"><summary>恋人がいない、片想い、復縁など、どんな恋でも大丈夫ですか？</summary><div class="a">はい。片想い、お付き合い中のすれ違い、復縁、気になる人がいる段階など、どんな恋のお悩みでもどうぞ。言葉にしづらい関係のことも、安心してご相談ください。</div></details>
-      <details class="rv"><summary>オプションは付けたほうがいいですか？</summary><div class="a">基本の鑑定だけでも、数秘術とタロット2枚でしっかりお届けします。もっと深く知りたいことがあるときに、ココナラのサービスページで内容を見てから選んでいただければ十分です。</div></details>
-      <details class="rv"><summary>noteメンバーシップはいつでもやめられますか？</summary><div class="a">はい。noteの設定から、いつでも退会の手続きができます。初月は無料なので、まずは雰囲気を確かめてみてください。</div></details>
-      <details class="rv"><summary>鑑定結果は、必ずそうなるのでしょうか？</summary><div class="a">鑑定は未来を言い切るものではなく、今の心の流れを映すものです。最終的な選択は、いつでもあなたの手の中にあります。参考のひとつとして、やさしく受け取ってくださいね。</div></details>
+      <details class="rv"><summary>占いは<wbr>初めてで、<wbr>少し<wbr>緊張しています。</summary><div class="a">初めての<wbr>方も<wbr>大歓迎です。<wbr>かしこまった<wbr>言葉は<wbr>必要ありません。<wbr>今の<wbr>気持ちを、<wbr>思いつくまま<wbr>書いていただければ<wbr>大丈夫です。</div></details>
+      <details class="rv"><summary>よくない<wbr>カードが<wbr>出たら、と<wbr>思うと<wbr>不安です。</summary><div class="a">タロットに<wbr>「悪いだけの<wbr>カード」は<wbr>ありません。<wbr>注意が<wbr>必要な<wbr>カードが<wbr>出た<wbr>ときも、<wbr>どうすれば<wbr>心が<wbr>軽くなるか、<wbr>やさしい<wbr>言葉で<wbr>お伝えします。</div></details>
+      <details class="rv"><summary>相手の<wbr>生年月日が<wbr>分からなくても<wbr>鑑定できますか？</summary><div class="a">はい、<wbr>できます。<wbr>数秘術は<wbr>あなた<wbr>ご自身の<wbr>生年月日で<wbr>読み解き、<wbr>相手の<wbr>気持ちや<wbr>二人の<wbr>流れは<wbr>タロットで<wbr>見ていきます。</div></details>
+      <details class="rv"><summary>恋人が<wbr>いない、<wbr>片想い、<wbr>復縁など、<wbr>どんな<wbr>恋でも<wbr>大丈夫ですか？</summary><div class="a">はい。<wbr>片想い、<wbr>お付き合い<wbr>中の<wbr>すれ違い、<wbr>復縁、<wbr>気に<wbr>なる<wbr>人が<wbr>いる<wbr>段階など、<wbr>どんな<wbr>恋の<wbr>お悩みでも<wbr>どうぞ。<wbr>言葉に<wbr>しづらい<wbr>関係の<wbr>ことも、<wbr>安心して<wbr>ご相談ください。</div></details>
+      <details class="rv"><summary>オプションは<wbr>付けた<wbr>ほうが<wbr>いいですか？</summary><div class="a">基本の<wbr>鑑定だけでも、<wbr>数秘術と<wbr>タロット2枚でしっかり<wbr>お届けします。<wbr>もっと<wbr>深く<wbr>知りたいことがある<wbr>ときに、<wbr>ココナラの<wbr>サービスページで<wbr>内容を<wbr>見てから<wbr>選んでいただければ<wbr>十分です。</div></details>
+      <details class="rv"><summary>noteメンバーシップは<wbr>いつでも<wbr>やめられますか？</summary><div class="a">はい。<wbr>noteの<wbr>設定から、<wbr>いつでも<wbr>退会の<wbr>手続きが<wbr>できます。<wbr>初月は<wbr>無料なので、<wbr>まずは<wbr>雰囲気を<wbr>確かめてみてください。</div></details>
+      <details class="rv"><summary>鑑定結果は、<wbr>必ず<wbr>そうなるのでしょうか？</summary><div class="a">鑑定は<wbr>未来を<wbr>言い切る<wbr>ものではなく、<wbr>今の<wbr>心の<wbr>流れを<wbr>映すものです。<wbr>最終的な<wbr>選択は、<wbr>いつでもあなたの<wbr>手の<wbr>中に<wbr>あります。<wbr>参考の<wbr>ひとつと<wbr>して、<wbr>やさしく<wbr>受け取ってくださいね。</div></details>
     </div>
   </div>
 </section>
@@ -401,11 +403,11 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
   <div class="fbg" id="finalBg" aria-hidden="true"></div>
   <div class="sky"><canvas data-stars="120"></canvas></div>
   <div class="in">
-    <h2 class="rv">今夜のあなたに、<br>やさしい月あかりを。</h2>
-    <p class="rv">モヤモヤしたままでも、大丈夫。<br>まずは無料の3択タロットから、気軽にのぞいてみてください。</p>
+    <h2 class="rv">今夜の<wbr>あなたに、<br>やさしい<wbr>月あかりを。</h2>
+    <p class="rv">モヤモヤしたままでも、<wbr>大丈夫。<br>まずは<wbr>無料の<wbr>3択タロットから、<wbr>気軽にのぞいてみてください。</p>
     <div class="btns rv">
-      <a class="btn line" href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">公式LINEで無料タロットを受け取る</a>
-      <a class="btn coco" href="https://coconala.com/services/4562396" target="_blank" rel="noopener">ココナラで個別鑑定を申し込む</a>
+      <a class="btn line" href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">公式LINEで<wbr>無料タロットを<wbr>受け取る</a>
+      <a class="btn coco" href="https://coconala.com/services/4562396" target="_blank" rel="noopener">ココナラで<wbr>個別鑑定を<wbr>申し込む</a>
     </div>
   </div>
 </section>
@@ -413,8 +415,8 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
 
 <footer>
   <div class="logo2">towaco</div>
-  <nav><a href="https://note.com/towa_con" target="_blank" rel="noopener">note</a><a href="https://note.com/towa_con/membership" target="_blank" rel="noopener">月あかりのタロット室</a><a href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">公式LINE</a><a href="https://coconala.com/services/4562396" target="_blank" rel="noopener">ココナラ</a></nav>
-  <p>鑑定は、心を整えるためのヒントとしてお楽しみください。<br>医療・法律・お金に関わるご判断は、専門家へのご相談をおすすめします。</p>
+  <nav><a href="https://note.com/towa_con" target="_blank" rel="noopener">note</a><a href="https://note.com/towa_con/membership" target="_blank" rel="noopener">月あかりの<wbr>タロット室</a><a href="https://lin.ee/Y6xVFEf9" target="_blank" rel="noopener">公式LINE</a><a href="https://coconala.com/services/4562396" target="_blank" rel="noopener">ココナラ</a></nav>
+  <p>鑑定は、<wbr>心を<wbr>整える<wbr>ための<wbr>ヒントと<wbr>してお楽しみください。<br>医療・法律・<wbr>お金に<wbr>関わる<wbr>ご判断は、<wbr>専門家への<wbr>ご相談を<wbr>おすすめします。</p>
   <p>© towaco</p>
 </footer>
 
@@ -471,12 +473,12 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
 
   // 3択カード
   const msgs = [
-    {t: 'A｜月のカード<br>「待つ時間も、育てている時間」',
-     b: '返事が来ない時間や、気持ちが見えない時間は、とても長く感じますよね。でもその間にも、二人のあいだの何かは静かに育っているのかもしれません。今は答えを急がず、自分の毎日を少し丁寧に過ごしてみて。心に余白ができたとき、見えてくるものがありそうです。'},
-    {t: 'B｜星のカード<br>「小さな本音を、ひとつだけ」',
-     b: '相手の気持ちを考えすぎて、自分の気持ちを後回しにしていませんか。全部を伝えなくても大丈夫。「うれしかった」「会えてよかった」——そんな小さな本音をひとつ届けてみると、関係の空気がふっとやわらぐことがありそうです。'},
-    {t: 'C｜光のカード<br>「あなたの笑顔が、いちばんの道しるべ」',
-     b: 'あの人のことで頭がいっぱいの今だからこそ、あなた自身が心地よくいられる時間を大切にしてみて。好きなものに触れて、ほっとできる場所で深呼吸を。あなたがやわらかく笑えているとき、恋の流れも自然とやさしい方へ向かっていきそうです。'}
+    {t: 'A｜月の<wbr>カード<br>「待つ<wbr>時間も、<wbr>育てている<wbr>時間」',
+     b: '返事が<wbr>来ない<wbr>時間や、<wbr>気持ちが<wbr>見えない<wbr>時間は、<wbr>とても<wbr>長く<wbr>感じますよね。<wbr>でも<wbr>その<wbr>間にも、<wbr>二人の<wbr>あいだの<wbr>何かは<wbr>静かに<wbr>育っているのかもしれません。<wbr>今は<wbr>答えを<wbr>急がず、<wbr>自分の<wbr>毎日を<wbr>少し<wbr>丁寧に<wbr>過ごしてみて。<wbr>心に<wbr>余白が<wbr>できた<wbr>とき、<wbr>見えてくる<wbr>ものが<wbr>ありそうです。'},
+    {t: 'B｜星の<wbr>カード<br>「小さな<wbr>本音を、<wbr>ひとつだけ」',
+     b: '相手の<wbr>気持ちを<wbr>考えすぎて、<wbr>自分の<wbr>気持ちを<wbr>後回しに<wbr>していませんか。<wbr>全部を<wbr>伝えなくても<wbr>大丈夫。<wbr>「うれしかった」<wbr>「会えて<wbr>よかった」<wbr>——そんな<wbr>小さな<wbr>本音を<wbr>ひとつ届けてみると、<wbr>関係の<wbr>空気が<wbr>ふっと<wbr>やわらぐ<wbr>ことがありそうです。'},
+    {t: 'C｜光の<wbr>カード<br>「あなたの<wbr>笑顔が、<wbr>いちばんの<wbr>道しるべ」',
+     b: 'あの<wbr>人の<wbr>ことで<wbr>頭が<wbr>いっぱいの<wbr>今だからこそ、<wbr>あなた<wbr>自身が<wbr>心地よく<wbr>いられる<wbr>時間を<wbr>大切に<wbr>してみて。<wbr>好きな<wbr>ものに<wbr>触れて、<wbr>ほっと<wbr>できる<wbr>場所で<wbr>深呼吸を。<wbr>あなたが<wbr>やわらかく<wbr>笑えている<wbr>とき、<wbr>恋の<wbr>流れも<wbr>自然と<wbr>やさしい<wbr>方へ<wbr>向かっていきそうです。'}
   ];
   const picks = document.getElementById('picks'), box = document.getElementById('msg');
   const reset = () => {
@@ -490,7 +492,7 @@ footer nav a{text-decoration:none;font-size:13px;color:var(--pearl);opacity:.8;p
     const m = msgs[+p.dataset.k];
     p.classList.add('open'); picks.classList.add('done');
     picks.querySelectorAll('.pick').forEach(x => x.disabled = true);
-    box.innerHTML = `<div class="msgbox rv"><h3>${m.t}</h3><p>${m.b}</p><p class="hint">もっと詳しく知りたいときは、あなたの生年月日とカード2枚で個別に読み解きます。</p><button class="again" type="button">もう一度えらぶ</button></div>`;
+    box.innerHTML = `<div class="msgbox rv"><h3>${m.t}</h3><p>${m.b}</p><p class="hint">もっと<wbr>詳しく<wbr>知りたいときは、<br>あなたの<wbr>生年月日と<wbr>カード2枚で<wbr>個別に<wbr>読み解きます。</p><button class="again" type="button">もう一度えらぶ</button></div>`;
     const mb = box.firstElementChild;
     setTimeout(() => mb.classList.add('on'), still ? 0 : 500);
     mb.querySelector('.again').addEventListener('click', reset);
